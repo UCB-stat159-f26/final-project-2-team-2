@@ -1,0 +1,4 @@
+dataset,observed_diff,p_value
+Calls for Service,-11.14,0.0
+Stops,3.39,0.0
+Arrests,-2.38,0.1014
