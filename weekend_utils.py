@@ -27,14 +27,22 @@ def add_time_columns(df, date_col):
         'day_name' (str, e.g. 'Saturday'), 'hour' (int, 0-23),
         'is_weekend' (bool, True for Saturday and Sunday).
         Rows where the date could not be read are removed.
+
+    Notes
+    -----
+    Some BPD files end each timestamp with a timezone offset such as
+    "-08:00" (winter) or "-07:00" (daylight saving). The time before the
+    offset is already Berkeley local time, so we remove the offset and
+    keep the local time.
     """
     df = df.copy()
-    df["datetime"] = pd.to_datetime(df[date_col], errors="coerce")
+    text = df[date_col].astype(str).str.replace(r"[+-]\d{2}:\d{2}$", "", regex=True)
+    df["datetime"] = pd.to_datetime(text, errors="coerce")
     df = df.dropna(subset=["datetime"])
     df["date"] = df["datetime"].dt.normalize()
     df["day_name"] = df["datetime"].dt.day_name()
     df["hour"] = df["datetime"].dt.hour
-    df["is_weekend"] = df["datetime"].dt.dayofweek >= 5
+    df["is_weekend"] = df["datetime"].dt.day_of_week >= 5
     return df
 
 
@@ -58,7 +66,7 @@ def count_per_day(df):
     counts = counts.reindex(all_days, fill_value=0)
 
     daily = pd.DataFrame({"date": all_days, "count": counts.values})
-    daily["is_weekend"] = daily["date"].dt.dayofweek >= 5
+    daily["is_weekend"] = daily["date"].dt.day_of_week >= 5
     return daily
 
 
