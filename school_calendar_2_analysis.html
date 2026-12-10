@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Does the UC Berkeley School Calendar Affect Crime? Part 2: Analysis – Berkeley Public Safety Trends</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-0ef6860ee1fb7991e41125adad7caf4d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Berkeley Public Safety Trends</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./notebooks/after_dark.html"> 
+<span class="menu-text">After Dark</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./weekend_analysis.html"> 
+<span class="menu-text">Weekends</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./school_calendar_2_analysis.html" aria-current="page"> 
+<span class="menu-text">Academic Calendar</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/UCB-stat159-f26/final-project-2-team-2"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#overview-weekly-counts-with-the-academic-calendar" id="toc-overview-weekly-counts-with-the-academic-calendar" class="nav-link active" data-scroll-target="#overview-weekly-counts-with-the-academic-calendar">0. Overview: weekly counts with the academic calendar</a></li>
+  <li><a href="#rq1.-is-reported-crime-higher-during-the-semester-than-in-summer" id="toc-rq1.-is-reported-crime-higher-during-the-semester-than-in-summer" class="nav-link" data-scroll-target="#rq1.-is-reported-crime-higher-during-the-semester-than-in-summer">RQ1. Is reported crime higher during the semester than in summer?</a></li>
+  <li><a href="#rq2.-do-traffic-collisions-increase-when-students-return-in-august" id="toc-rq2.-do-traffic-collisions-increase-when-students-return-in-august" class="nav-link" data-scroll-target="#rq2.-do-traffic-collisions-increase-when-students-return-in-august">RQ2. Do traffic collisions increase when students return in August?</a></li>
+  <li><a href="#rq3.-do-police-calls-change-during-breaks" id="toc-rq3.-do-police-calls-change-during-breaks" class="nav-link" data-scroll-target="#rq3.-do-police-calls-change-during-breaks">RQ3. Do police calls change during breaks?</a></li>
+  <li><a href="#assumptions-and-limitations" id="toc-assumptions-and-limitations" class="nav-link" data-scroll-target="#assumptions-and-limitations">Assumptions and limitations</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Does the UC Berkeley School Calendar Affect Crime? Part 2: Analysis</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Author:</strong> Hasti Kaboli</p>
+<p><strong>Question:</strong> Do public safety patterns in Berkeley change when UC Berkeley students return to campus, leave for breaks, or finish finals?</p>
+<p><strong>Research questions:</strong> 1. Is reported crime higher during the academic semester than during summer? 2. Do traffic collisions increase when students return in August? 3. Do police calls change during Thanksgiving, winter, and spring breaks?</p>
+<p><strong>Data:</strong> <code>results/calendar_daily_counts.csv</code> from Part 1 (one row per day, 2022-2025, with crime, calls, and collision counts and the academic period).</p>
+<p><strong>Approach:</strong> - Compare <strong>average incidents per day</strong>, not totals, because the periods have different lengths. - Check whether each result holds <strong>in every year</strong>, not only on average. - Use <strong>permutation tests</strong> (seed 159) to ask whether a difference could be chance. - For breaks, compare each break with windows of the same length just before and after it, moved by whole weeks so they contain the same days of the week.</p>
+<div id="424c4020" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T03:31:35.513051Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T03:31:35.512836Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T03:31:39.315388Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T03:31:39.314676Z&quot;}}" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> school_calendar_utils <span class="im">import</span> (load_calendar, permutation_test,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>                                   event_window, matched_break_comparison)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># One consistent look for every figure in this notebook.</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>COLORS <span class="op">=</span> {<span class="st">"crime"</span>: <span class="st">"#257de0"</span>, <span class="st">"calls"</span>: <span class="st">"#f47230"</span>, <span class="st">"collisions"</span>: <span class="st">"#00b894"</span>}</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>LABELS <span class="op">=</span> {<span class="st">"crime"</span>: <span class="st">"Crime cases"</span>, <span class="st">"calls"</span>: <span class="st">"Calls for service"</span>,</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>          <span class="st">"collisions"</span>: <span class="st">"Traffic collisions"</span>}</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.dpi"</span>: <span class="dv">110</span>, <span class="st">"savefig.dpi"</span>: <span class="dv">150</span>, <span class="st">"font.size"</span>: <span class="dv">10</span>,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.top"</span>: <span class="va">False</span>, <span class="st">"axes.spines.right"</span>: <span class="va">False</span>,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.edgecolor"</span>: <span class="st">"#999999"</span>, <span class="st">"axes.labelcolor"</span>: <span class="st">"#191919"</span>,</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"xtick.color"</span>: <span class="st">"#666666"</span>, <span class="st">"ytick.color"</span>: <span class="st">"#666666"</span>,</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.grid"</span>: <span class="va">True</span>, <span class="st">"grid.color"</span>: <span class="st">"#e6e6e6"</span>, <span class="st">"grid.linewidth"</span>: <span class="fl">0.8</span>,</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.axisbelow"</span>: <span class="va">True</span>, <span class="st">"lines.linewidth"</span>: <span class="dv">2</span>, <span class="st">"legend.frameon"</span>: <span class="va">False</span>,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>daily <span class="op">=</span> pd.read_csv(<span class="st">"results/calendar_daily_counts.csv"</span>, parse_dates<span class="op">=</span>[<span class="st">"date"</span>])</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>calendar <span class="op">=</span> load_calendar(<span class="st">"data/uc_berkeley_academic_calendar.csv"</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>SEED <span class="op">=</span> <span class="dv">159</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>daily.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th">crime</th>
+<th data-quarto-table-cell-role="th">calls</th>
+<th data-quarto-table-cell-role="th">collisions</th>
+<th data-quarto-table-cell-role="th">period</th>
+<th data-quarto-table-cell-role="th">group</th>
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th">weekday</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>2022-01-01</td>
+<td>42</td>
+<td>123</td>
+<td>1</td>
+<td>winter_break</td>
+<td>break</td>
+<td>2022</td>
+<td>Saturday</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2022-01-02</td>
+<td>34</td>
+<td>136</td>
+<td>0</td>
+<td>winter_break</td>
+<td>break</td>
+<td>2022</td>
+<td>Sunday</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>2022-01-03</td>
+<td>27</td>
+<td>146</td>
+<td>2</td>
+<td>winter_break</td>
+<td>break</td>
+<td>2022</td>
+<td>Monday</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>2022-01-04</td>
+<td>25</td>
+<td>195</td>
+<td>0</td>
+<td>winter_break</td>
+<td>break</td>
+<td>2022</td>
+<td>Tuesday</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>2022-01-05</td>
+<td>26</td>
+<td>157</td>
+<td>2</td>
+<td>winter_break</td>
+<td>break</td>
+<td>2022</td>
+<td>Wednesday</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<section id="overview-weekly-counts-with-the-academic-calendar" class="level2">
+<h2 class="anchored" data-anchor-id="overview-weekly-counts-with-the-academic-calendar">0. Overview: weekly counts with the academic calendar</h2>
+<p>Shaded bands mark when most students are away (summer and breaks). Each dataset gets its own panel because they are on very different scales.</p>
+<div id="05a40680" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T03:31:39.317660Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T03:31:39.317541Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T03:31:40.677955Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T03:31:40.677607Z&quot;}}" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>away <span class="op">=</span> calendar[calendar[<span class="st">"group"</span>].isin([<span class="st">"summer"</span>, <span class="st">"break"</span>])]</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>weekly <span class="op">=</span> daily.set_index(<span class="st">"date"</span>)[[<span class="st">"crime"</span>, <span class="st">"calls"</span>, <span class="st">"collisions"</span>]].resample(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"W"</span>).mean()</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">3</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">7</span>), sharex<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, name <span class="kw">in</span> <span class="bu">zip</span>(axes, [<span class="st">"crime"</span>, <span class="st">"calls"</span>, <span class="st">"collisions"</span>]):</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _, row <span class="kw">in</span> away.iterrows():</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        ax.axvspan(row[<span class="st">"start_date"</span>], row[<span class="st">"end_date"</span>] <span class="op">+</span> pd.Timedelta(days<span class="op">=</span><span class="dv">1</span>),</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>                   color<span class="op">=</span><span class="st">"#ececec"</span>, lw<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    ax.plot(weekly.index, weekly[name], color<span class="op">=</span>COLORS[name])</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    ax.set_title(LABELS[name], loc<span class="op">=</span><span class="st">"left"</span>, fontsize<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="st">"Avg per day"</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    ax.set_ylim(bottom<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    ax.set_xlim(pd.Timestamp(<span class="st">"2022-01-01"</span>), pd.Timestamp(<span class="st">"2025-12-31"</span>))</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="st">"Average daily incidents by week, 2022-2025 "</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>             <span class="st">"(gray = summer and breaks)"</span>, x<span class="op">=</span><span class="fl">0.01</span>, ha<span class="op">=</span><span class="st">"left"</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"figures/calendar_weekly_overview.png"</span>, bbox_inches<span class="op">=</span><span class="st">"tight"</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="school_calendar_2_analysis_files/figure-html/cell-3-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="c05493a9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T03:31:40.679400Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T03:31:40.679330Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T03:31:41.791896Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T03:31:41.789283Z&quot;}}" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Average incidents per day in each academic period</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>order <span class="op">=</span> [<span class="st">"fall_welcome_week"</span>, <span class="st">"fall_instruction"</span>, <span class="st">"thanksgiving_break"</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>         <span class="st">"fall_rrr_finals"</span>, <span class="st">"winter_break"</span>, <span class="st">"spring_instruction"</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>         <span class="st">"spring_break"</span>, <span class="st">"spring_rrr_finals"</span>, <span class="st">"summer"</span>]</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>period_table <span class="op">=</span> (daily.groupby(<span class="st">"period"</span>)[[<span class="st">"crime"</span>, <span class="st">"calls"</span>, <span class="st">"collisions"</span>]]</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>                .mean().reindex(order).<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>period_table[<span class="st">"days"</span>] <span class="op">=</span> daily.groupby(<span class="st">"period"</span>)[<span class="st">"date"</span>].count().reindex(order)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>period_table.to_csv(<span class="st">"results/calendar_period_averages.csv"</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>period_table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">crime</th>
+<th data-quarto-table-cell-role="th">calls</th>
+<th data-quarto-table-cell-role="th">collisions</th>
+<th data-quarto-table-cell-role="th">days</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">period</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">fall_welcome_week</th>
+<td>29.89</td>
+<td>185.32</td>
+<td>3.04</td>
+<td>28</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">fall_instruction</th>
+<td>30.23</td>
+<td>177.92</td>
+<td>2.73</td>
+<td>384</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">thanksgiving_break</th>
+<td>23.85</td>
+<td>128.40</td>
+<td>1.60</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">fall_rrr_finals</th>
+<td>28.68</td>
+<td>161.41</td>
+<td>2.52</td>
+<td>56</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">winter_break</th>
+<td>27.44</td>
+<td>146.52</td>
+<td>1.75</td>
+<td>122</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">spring_instruction</th>
+<td>28.94</td>
+<td>173.22</td>
+<td>2.36</td>
+<td>372</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">spring_break</th>
+<td>26.83</td>
+<td>155.25</td>
+<td>1.72</td>
+<td>36</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">spring_rrr_finals</th>
+<td>28.59</td>
+<td>175.50</td>
+<td>2.18</td>
+<td>56</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">summer</th>
+<td>28.41</td>
+<td>164.59</td>
+<td>2.18</td>
+<td>387</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="rq1.-is-reported-crime-higher-during-the-semester-than-in-summer" class="level2">
+<h2 class="anchored" data-anchor-id="rq1.-is-reported-crime-higher-during-the-semester-than-in-summer">RQ1. Is reported crime higher during the semester than in summer?</h2>
+<p>“Semester” = instruction weeks plus RRR week and finals. “Summer” = from the day after spring finals to the day before the fall semester begins. Welcome week and breaks are left out of this comparison.</p>
+<div id="e60a98eb" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T03:31:41.795338Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T03:31:41.795020Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T03:31:42.741139Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T03:31:42.740146Z&quot;}}" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sem <span class="op">=</span> daily[daily[<span class="st">"group"</span>] <span class="op">==</span> <span class="st">"semester"</span>]</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>summ <span class="op">=</span> daily[daily[<span class="st">"group"</span>] <span class="op">==</span> <span class="st">"summer"</span>]</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name <span class="kw">in</span> [<span class="st">"crime"</span>, <span class="st">"calls"</span>, <span class="st">"collisions"</span>]:</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    test <span class="op">=</span> permutation_test(sem[name], summ[name], n_repeats<span class="op">=</span><span class="dv">5000</span>, seed<span class="op">=</span>SEED)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"dataset"</span>: name,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"semester_avg"</span>: test[<span class="st">"mean_a"</span>], <span class="st">"summer_avg"</span>: test[<span class="st">"mean_b"</span>],</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"ratio"</span>: test[<span class="st">"ratio"</span>], <span class="st">"p_value"</span>: test[<span class="st">"p_value"</span>]})</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> name <span class="op">==</span> <span class="st">"crime"</span>:</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        crime_test <span class="op">=</span> test</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>rq1 <span class="op">=</span> pd.DataFrame(rows).set_index(<span class="st">"dataset"</span>).<span class="bu">round</span>(<span class="dv">3</span>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>rq1.to_csv(<span class="st">"results/calendar_semester_vs_summer.csv"</span>)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>rq1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">semester_avg</th>
+<th data-quarto-table-cell-role="th">summer_avg</th>
+<th data-quarto-table-cell-role="th">ratio</th>
+<th data-quarto-table-cell-role="th">p_value</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">dataset</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">crime</th>
+<td>29.474</td>
+<td>28.411</td>
+<td>1.037</td>
+<td>0.014</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">calls</th>
+<td>174.683</td>
+<td>164.592</td>
+<td>1.061</td>
+<td>0.000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">collisions</th>
+<td>2.522</td>
+<td>2.181</td>
+<td>1.156</td>
+<td>0.001</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="479ccc62" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T03:31:42.744351Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T03:31:42.744052Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T03:31:43.975951Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T03:31:43.975069Z&quot;}}" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Does it hold in every year?</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>by_year <span class="op">=</span> (daily[daily[<span class="st">"group"</span>].isin([<span class="st">"semester"</span>, <span class="st">"summer"</span>])]</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>           .groupby([<span class="st">"year"</span>, <span class="st">"group"</span>])[<span class="st">"crime"</span>].mean().unstack())</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>by_year[<span class="st">"ratio"</span>] <span class="op">=</span> by_year[<span class="st">"semester"</span>] <span class="op">/</span> by_year[<span class="st">"summer"</span>]</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>by_year.<span class="bu">round</span>(<span class="dv">2</span>).to_csv(<span class="st">"results/calendar_semester_vs_summer_by_year.csv"</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>by_year.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">group</th>
+<th data-quarto-table-cell-role="th">semester</th>
+<th data-quarto-table-cell-role="th">summer</th>
+<th data-quarto-table-cell-role="th">ratio</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2022</th>
+<td>30.82</td>
+<td>28.55</td>
+<td>1.08</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2023</th>
+<td>32.21</td>
+<td>32.62</td>
+<td>0.99</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2024</th>
+<td>28.66</td>
+<td>28.30</td>
+<td>1.01</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2025</th>
+<td>26.20</td>
+<td>24.18</td>
+<td>1.08</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="e590737b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T03:31:43.979171Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T03:31:43.978885Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T03:31:44.912907Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T03:31:44.912485Z&quot;}}" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="fl">3.8</span>),</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>                               gridspec_kw<span class="op">=</span>{<span class="st">"width_ratios"</span>: [<span class="fl">1.3</span>, <span class="dv">1</span>]})</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.arange(<span class="bu">len</span>(by_year))</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>ax1.bar(x <span class="op">-</span> <span class="fl">0.2</span>, by_year[<span class="st">"semester"</span>], width<span class="op">=</span><span class="fl">0.38</span>, color<span class="op">=</span>COLORS[<span class="st">"crime"</span>],</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        label<span class="op">=</span><span class="st">"Semester"</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>ax1.bar(x <span class="op">+</span> <span class="fl">0.2</span>, by_year[<span class="st">"summer"</span>], width<span class="op">=</span><span class="fl">0.38</span>, color<span class="op">=</span><span class="st">"#a9a9a9"</span>,</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>        label<span class="op">=</span><span class="st">"Summer"</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>ax1.set_xticks(x, by_year.index)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>ax1.set_ylabel(<span class="st">"Crime cases per day"</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="st">"Crime cases per day, semester vs. summer"</span>, loc<span class="op">=</span><span class="st">"left"</span>,</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>              fontsize<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>ax1.set_ylim(<span class="dv">0</span>, by_year[[<span class="st">"semester"</span>, <span class="st">"summer"</span>]].values.<span class="bu">max</span>() <span class="op">*</span> <span class="fl">1.25</span>)</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>ax1.legend(loc<span class="op">=</span><span class="st">"upper right"</span>, ncol<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>ax2.hist(crime_test[<span class="st">"simulated_diffs"</span>], bins<span class="op">=</span><span class="dv">40</span>, color<span class="op">=</span><span class="st">"#c7c7c7"</span>)</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>ax2.axvline(crime_test[<span class="st">"observed_diff"</span>], color<span class="op">=</span>COLORS[<span class="st">"crime"</span>],</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span><span class="st">"Observed difference"</span>)</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>ax2.set_xlabel(<span class="st">"Semester avg minus summer avg (shuffled labels)"</span>)</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>ax2.set_title(<span class="st">"Permutation test, 5000 shuffles"</span>, loc<span class="op">=</span><span class="st">"left"</span>, fontsize<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>ax2.set_ylim(<span class="dv">0</span>, ax2.get_ylim()[<span class="dv">1</span>] <span class="op">*</span> <span class="fl">1.25</span>)</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>ax2.legend(loc<span class="op">=</span><span class="st">"upper left"</span>)</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"figures/calendar_rq1_semester_vs_summer.png"</span>, bbox_inches<span class="op">=</span><span class="st">"tight"</span>)</span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="school_calendar_2_analysis_files/figure-html/cell-7-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="90cb82f5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T03:31:44.913927Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T03:31:44.913864Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T03:31:47.301537Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T03:31:47.301220Z&quot;}}" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Which crime types change the most between semester and summer?</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>types <span class="op">=</span> pd.read_csv(<span class="st">"results/calendar_crime_types.csv"</span>, index_col<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">5</span>))</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>ax.barh(types.index, types[<span class="st">"ratio"</span>], color<span class="op">=</span>COLORS[<span class="st">"crime"</span>], height<span class="op">=</span><span class="fl">0.6</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>ax.axvline(<span class="dv">1</span>, color<span class="op">=</span><span class="st">"#666666"</span>, lw<span class="op">=</span><span class="dv">1</span>, ls<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Semester cases per day / summer cases per day "</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>              <span class="st">"(above 1 = more during semester)"</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Top 15 crime types: semester vs. summer, 2022-2025"</span>,</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>             loc<span class="op">=</span><span class="st">"left"</span>, fontsize<span class="op">=</span><span class="dv">11</span>)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>ax.grid(axis<span class="op">=</span><span class="st">"y"</span>, visible<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"figures/calendar_rq1_crime_types.png"</span>, bbox_inches<span class="op">=</span><span class="st">"tight"</span>)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="school_calendar_2_analysis_files/figure-html/cell-8-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretation (RQ1):</strong> Crime is slightly higher during the semester: <strong>29.5 cases per day vs.&nbsp;28.4 in summer</strong>, about <strong>4% more</strong> (ratio 1.04, permutation p = 0.014). The year-by-year table shows the effect is <strong>small and not fully consistent</strong>: the semester was higher in 2022 (+8%), 2024 (+1%), and 2025 (+8%), but slightly lower in 2023 (-1%). So there is some evidence of more crime when students are in town, but it is modest.</p>
+<p>Calls for service (+6%, p &lt; 0.001) and traffic collisions (+16%, p = 0.001) show clearer semester increases than crime does.</p>
+<p>The crime-type chart is the most interesting part. The two types with the biggest semester increase are <strong>felony theft over $950 (+15%)</strong> and <strong>residential burglary (+15%)</strong>. Both fit a story about students: more people living in apartments with laptops, bikes, and other valuables, and more empty apartments left during the day. Domestic violence (-7%) and narcotics violations (-6%) are actually <em>lower</em> during the semester, which suggests those are driven by the year-round population rather than students.</p>
+<p><em>Note on p-values:</em> a p-value printed as 0.0 means none of the 5000 shuffles was as extreme as the real difference, so p &lt; 0.001. Because neighboring days are related and crime falls overall from 2022 to 2025 (see the weekly overview), the p-values are approximate. The year-by-year check is the more honest test.</p>
+</section>
+<section id="rq2.-do-traffic-collisions-increase-when-students-return-in-august" class="level2">
+<h2 class="anchored" data-anchor-id="rq2.-do-traffic-collisions-increase-when-students-return-in-august">RQ2. Do traffic collisions increase when students return in August?</h2>
+<p>Day 0 = the day the fall semester begins (move-in and Golden Bear Orientation). I compare the <strong>3 weeks before</strong> (days -21 to -1) with the <strong>3 weeks after</strong> (days 0 to 20) in each year. Crime and calls are shown too, for comparison.</p>
+<div id="dc8e6480" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T03:31:47.302802Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T03:31:47.302736Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T03:31:48.508456Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T03:31:48.507462Z&quot;}}" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>move_in <span class="op">=</span> calendar.loc[calendar[<span class="st">"period"</span>] <span class="op">==</span> <span class="st">"fall_welcome_week"</span>,</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>                       <span class="st">"start_date"</span>]</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>move_in <span class="op">=</span> move_in[move_in.dt.year.between(<span class="dv">2022</span>, <span class="dv">2025</span>)].tolist()</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Move-in days:"</span>, [d.date().isoformat() <span class="cf">for</span> d <span class="kw">in</span> move_in])</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>windows <span class="op">=</span> {}</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name <span class="kw">in</span> [<span class="st">"collisions"</span>, <span class="st">"crime"</span>, <span class="st">"calls"</span>]:</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    win <span class="op">=</span> event_window(daily, move_in, days_before<span class="op">=</span><span class="dv">21</span>, days_after<span class="op">=</span><span class="dv">20</span>,</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>                       value_col<span class="op">=</span>name)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    windows[name] <span class="op">=</span> win</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    before <span class="op">=</span> win[win[<span class="st">"relative_day"</span>] <span class="op">&lt;</span> <span class="dv">0</span>]</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    after <span class="op">=</span> win[win[<span class="st">"relative_day"</span>] <span class="op">&gt;=</span> <span class="dv">0</span>]</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    test <span class="op">=</span> permutation_test(after[name], before[name], n_repeats<span class="op">=</span><span class="dv">5000</span>,</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>                            seed<span class="op">=</span>SEED)</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    per_year <span class="op">=</span> (win.assign(after<span class="op">=</span>win[<span class="st">"relative_day"</span>] <span class="op">&gt;=</span> <span class="dv">0</span>)</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>                .groupby([win[<span class="st">"event_date"</span>].dt.year, <span class="st">"after"</span>])[name].mean()</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>                .unstack())</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"dataset"</span>: name, <span class="st">"before_avg"</span>: test[<span class="st">"mean_b"</span>],</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"after_avg"</span>: test[<span class="st">"mean_a"</span>], <span class="st">"ratio"</span>: test[<span class="st">"ratio"</span>],</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"p_value"</span>: test[<span class="st">"p_value"</span>],</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"years_with_increase"</span>: <span class="bu">int</span>((per_year[<span class="va">True</span>] <span class="op">&gt;</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>                                             per_year[<span class="va">False</span>]).<span class="bu">sum</span>())})</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>rq2 <span class="op">=</span> pd.DataFrame(rows).set_index(<span class="st">"dataset"</span>).<span class="bu">round</span>(<span class="dv">3</span>)</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>rq2.to_csv(<span class="st">"results/calendar_move_in.csv"</span>)</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>rq2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Move-in days: ['2022-08-17', '2023-08-16', '2024-08-21', '2025-08-20']</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="8">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">before_avg</th>
+<th data-quarto-table-cell-role="th">after_avg</th>
+<th data-quarto-table-cell-role="th">ratio</th>
+<th data-quarto-table-cell-role="th">p_value</th>
+<th data-quarto-table-cell-role="th">years_with_increase</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">dataset</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">collisions</th>
+<td>2.429</td>
+<td>2.714</td>
+<td>1.118</td>
+<td>0.267</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">crime</th>
+<td>30.393</td>
+<td>30.952</td>
+<td>1.018</td>
+<td>0.627</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">calls</th>
+<td>168.738</td>
+<td>185.464</td>
+<td>1.099</td>
+<td>0.000</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="847f8a2f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T03:31:48.511684Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T03:31:48.511384Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T03:31:49.336344Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T03:31:49.335984Z&quot;}}" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>win <span class="op">=</span> windows[<span class="st">"collisions"</span>]</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> event, grp <span class="kw">in</span> win.groupby(<span class="st">"event_date"</span>):</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    smooth <span class="op">=</span> grp.set_index(<span class="st">"relative_day"</span>)[<span class="st">"collisions"</span>].rolling(</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>        <span class="dv">7</span>, center<span class="op">=</span><span class="va">True</span>).mean()</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    ax.plot(smooth.index, smooth.values, color<span class="op">=</span><span class="st">"#c7c7c7"</span>, lw<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>avg <span class="op">=</span> win.groupby(<span class="st">"relative_day"</span>)[<span class="st">"collisions"</span>].mean().rolling(</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="dv">7</span>, center<span class="op">=</span><span class="va">True</span>).mean()</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>ax.plot(avg.index, avg.values, color<span class="op">=</span>COLORS[<span class="st">"collisions"</span>],</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>        label<span class="op">=</span><span class="st">"Average of 2022-2025"</span>)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>ax.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"#191919"</span>, lw<span class="op">=</span><span class="dv">1</span>, ls<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="fl">0.5</span>, ax.get_ylim()[<span class="dv">1</span>] <span class="op">*</span> <span class="fl">0.97</span>, <span class="st">"Fall semester begins"</span>, fontsize<span class="op">=</span><span class="dv">9</span>,</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>        va<span class="op">=</span><span class="st">"top"</span>)</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Days relative to the start of the fall semester"</span>)</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Collisions per day (7-day average)"</span>)</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Traffic collisions around move-in, 2022-2025 (gray = each year)"</span>,</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>             loc<span class="op">=</span><span class="st">"left"</span>, fontsize<span class="op">=</span><span class="dv">11</span>)</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>ax.legend(loc<span class="op">=</span><span class="st">"lower left"</span>)</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"figures/calendar_rq2_move_in_collisions.png"</span>, bbox_inches<span class="op">=</span><span class="st">"tight"</span>)</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="school_calendar_2_analysis_files/figure-html/cell-10-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretation (RQ2):</strong> Collisions rise from <strong>2.43 per day in the three weeks before</strong> the fall semester begins to <strong>2.71 per day in the three weeks after</strong> (+12%), and the increase appears in <strong>3 of the 4 years</strong>. The figure shows collisions climbing during the last week before move-in and peaking in the first five days of the semester. However, the permutation test gives <strong>p = 0.27</strong>, so with only about 2-3 collisions a day this difference <strong>could be chance</strong>. The evidence for RQ2 is suggestive but not conclusive.</p>
+<p>The clearest change around move-in is in <strong>calls for service</strong>, which jump from <strong>169 to 185 per day (+10%)</strong>, rise in <strong>all 4 years</strong>, and have p &lt; 0.001. Crime cases barely change (+2%, p = 0.63). In other words, the city gets noticeably <em>busier</em> when students return (more calls), but not clearly more <em>dangerous</em> in the first three weeks.</p>
+</section>
+<section id="rq3.-do-police-calls-change-during-breaks" class="level2">
+<h2 class="anchored" data-anchor-id="rq3.-do-police-calls-change-during-breaks">RQ3. Do police calls change during breaks?</h2>
+<p>Each break is compared with windows of the same length just before and just after it, moved by whole weeks (1 week for Thanksgiving, 2 weeks for spring break, 5 weeks for winter break) so they cover the same days of the week. A ratio below 1 means fewer calls per day during the break.</p>
+<p>I skip the winter breaks that start before 2022 or end after 2025, because their comparison windows fall outside the data.</p>
+<div id="de784f27" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T03:31:49.337526Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T03:31:49.337460Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T03:31:50.415174Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T03:31:50.414317Z&quot;}}" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>breaks <span class="op">=</span> calendar[calendar[<span class="st">"group"</span>] <span class="op">==</span> <span class="st">"break"</span>].copy()</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>first, last <span class="op">=</span> daily[<span class="st">"date"</span>].<span class="bu">min</span>(), daily[<span class="st">"date"</span>].<span class="bu">max</span>()</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>rows, day_values <span class="op">=</span> [], {}</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _, b <span class="kw">in</span> breaks.iterrows():</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    length <span class="op">=</span> (b[<span class="st">"end_date"</span>] <span class="op">-</span> b[<span class="st">"start_date"</span>]).days <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    shift <span class="op">=</span> pd.Timedelta(days<span class="op">=</span><span class="dv">7</span> <span class="op">*</span> <span class="bu">int</span>(np.ceil(length <span class="op">/</span> <span class="dv">7</span>)))</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> b[<span class="st">"start_date"</span>] <span class="op">-</span> shift <span class="op">&lt;</span> first <span class="kw">or</span> b[<span class="st">"end_date"</span>] <span class="op">+</span> shift <span class="op">&gt;</span> last:</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name <span class="kw">in</span> [<span class="st">"calls"</span>, <span class="st">"crime"</span>, <span class="st">"collisions"</span>]:</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>        res <span class="op">=</span> matched_break_comparison(daily, b[<span class="st">"start_date"</span>], b[<span class="st">"end_date"</span>],</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>                                       value_col<span class="op">=</span>name)</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>        rows.append({<span class="st">"break"</span>: b[<span class="st">"period"</span>], <span class="st">"start"</span>: b[<span class="st">"start_date"</span>].date(),</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"dataset"</span>: name, <span class="op">**</span>{k: res[k] <span class="cf">for</span> k <span class="kw">in</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>                     [<span class="st">"break_mean"</span>, <span class="st">"comparison_mean"</span>, <span class="st">"ratio"</span>]}})</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># keep the daily call values for a permutation test per break type</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>    in_break <span class="op">=</span> daily[<span class="st">"date"</span>].between(b[<span class="st">"start_date"</span>], b[<span class="st">"end_date"</span>])</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>    nearby <span class="op">=</span> (daily[<span class="st">"date"</span>].between(b[<span class="st">"start_date"</span>] <span class="op">-</span> shift,</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>                                    b[<span class="st">"end_date"</span>] <span class="op">-</span> shift) <span class="op">|</span></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>              daily[<span class="st">"date"</span>].between(b[<span class="st">"start_date"</span>] <span class="op">+</span> shift,</span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>                                    b[<span class="st">"end_date"</span>] <span class="op">+</span> shift))</span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>    vals <span class="op">=</span> day_values.setdefault(b[<span class="st">"period"</span>], {<span class="st">"break"</span>: [], <span class="st">"nearby"</span>: []})</span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>    vals[<span class="st">"break"</span>] <span class="op">+=</span> daily.loc[in_break, <span class="st">"calls"</span>].tolist()</span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>    vals[<span class="st">"nearby"</span>] <span class="op">+=</span> daily.loc[nearby, <span class="st">"calls"</span>].tolist()</span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>rq3 <span class="op">=</span> pd.DataFrame(rows)</span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>rq3.<span class="bu">round</span>(<span class="dv">3</span>).to_csv(<span class="st">"results/calendar_breaks_by_year.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a>rq3[rq3[<span class="st">"dataset"</span>] <span class="op">==</span> <span class="st">"calls"</span>].<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="10">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">break</th>
+<th data-quarto-table-cell-role="th">start</th>
+<th data-quarto-table-cell-role="th">dataset</th>
+<th data-quarto-table-cell-role="th">break_mean</th>
+<th data-quarto-table-cell-role="th">comparison_mean</th>
+<th data-quarto-table-cell-role="th">ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>spring_break</td>
+<td>2022-03-19</td>
+<td>calls</td>
+<td>156.56</td>
+<td>172.28</td>
+<td>0.91</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>thanksgiving_break</td>
+<td>2022-11-23</td>
+<td>calls</td>
+<td>129.40</td>
+<td>159.10</td>
+<td>0.81</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>winter_break</td>
+<td>2022-12-17</td>
+<td>calls</td>
+<td>146.84</td>
+<td>166.47</td>
+<td>0.88</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>spring_break</td>
+<td>2023-03-25</td>
+<td>calls</td>
+<td>152.22</td>
+<td>181.06</td>
+<td>0.84</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">12</th>
+<td>thanksgiving_break</td>
+<td>2023-11-22</td>
+<td>calls</td>
+<td>136.80</td>
+<td>158.30</td>
+<td>0.86</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">15</th>
+<td>winter_break</td>
+<td>2023-12-16</td>
+<td>calls</td>
+<td>140.74</td>
+<td>158.53</td>
+<td>0.89</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">18</th>
+<td>spring_break</td>
+<td>2024-03-23</td>
+<td>calls</td>
+<td>155.22</td>
+<td>171.94</td>
+<td>0.90</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">21</th>
+<td>thanksgiving_break</td>
+<td>2024-11-27</td>
+<td>calls</td>
+<td>124.20</td>
+<td>161.90</td>
+<td>0.77</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">24</th>
+<td>winter_break</td>
+<td>2024-12-21</td>
+<td>calls</td>
+<td>152.48</td>
+<td>158.81</td>
+<td>0.96</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">27</th>
+<td>spring_break</td>
+<td>2025-03-22</td>
+<td>calls</td>
+<td>157.00</td>
+<td>166.78</td>
+<td>0.94</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">30</th>
+<td>thanksgiving_break</td>
+<td>2025-11-26</td>
+<td>calls</td>
+<td>123.20</td>
+<td>170.10</td>
+<td>0.72</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="f46e0710" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T03:31:50.418008Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T03:31:50.417800Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T03:31:51.612851Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T03:31:51.612242Z&quot;}}" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>summary_rows <span class="op">=</span> []</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> brk, vals <span class="kw">in</span> day_values.items():</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    test <span class="op">=</span> permutation_test(vals[<span class="st">"break"</span>], vals[<span class="st">"nearby"</span>], n_repeats<span class="op">=</span><span class="dv">5000</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>                            seed<span class="op">=</span>SEED)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    sub <span class="op">=</span> rq3[(rq3[<span class="st">"break"</span>] <span class="op">==</span> brk) <span class="op">&amp;</span> (rq3[<span class="st">"dataset"</span>] <span class="op">==</span> <span class="st">"calls"</span>)]</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    summary_rows.append({<span class="st">"break"</span>: brk, <span class="st">"number_of_breaks"</span>: <span class="bu">len</span>(sub),</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"break_avg"</span>: test[<span class="st">"mean_a"</span>],</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"nearby_avg"</span>: test[<span class="st">"mean_b"</span>],</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"ratio"</span>: test[<span class="st">"ratio"</span>], <span class="st">"p_value"</span>: test[<span class="st">"p_value"</span>],</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"breaks_with_fewer_calls"</span>: <span class="bu">int</span>((sub[<span class="st">"ratio"</span>] <span class="op">&lt;</span> <span class="dv">1</span>).<span class="bu">sum</span>())})</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>rq3_summary <span class="op">=</span> pd.DataFrame(summary_rows).set_index(<span class="st">"break"</span>).<span class="bu">round</span>(<span class="dv">3</span>)</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>rq3_summary.to_csv(<span class="st">"results/calendar_breaks_calls_summary.csv"</span>)</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>rq3_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="11">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">number_of_breaks</th>
+<th data-quarto-table-cell-role="th">break_avg</th>
+<th data-quarto-table-cell-role="th">nearby_avg</th>
+<th data-quarto-table-cell-role="th">ratio</th>
+<th data-quarto-table-cell-role="th">p_value</th>
+<th data-quarto-table-cell-role="th">breaks_with_fewer_calls</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">break</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">spring_break</th>
+<td>4</td>
+<td>155.250</td>
+<td>173.014</td>
+<td>0.897</td>
+<td>0.001</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">thanksgiving_break</th>
+<td>4</td>
+<td>128.400</td>
+<td>162.350</td>
+<td>0.791</td>
+<td>0.000</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">winter_break</th>
+<td>3</td>
+<td>146.688</td>
+<td>161.269</td>
+<td>0.910</td>
+<td>0.000</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="df8488cf" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T03:31:51.615477Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T03:31:51.615268Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T03:31:52.491259Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T03:31:52.490893Z&quot;}}" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">3.8</span>))</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>names <span class="op">=</span> [<span class="st">"thanksgiving_break"</span>, <span class="st">"winter_break"</span>, <span class="st">"spring_break"</span>]</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>nice <span class="op">=</span> {<span class="st">"thanksgiving_break"</span>: <span class="st">"Thanksgiving"</span>, <span class="st">"winter_break"</span>: <span class="st">"Winter break"</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">"spring_break"</span>: <span class="st">"Spring break"</span>}</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>offsets <span class="op">=</span> {<span class="st">"calls"</span>: <span class="op">-</span><span class="fl">0.2</span>, <span class="st">"crime"</span>: <span class="dv">0</span>, <span class="st">"collisions"</span>: <span class="fl">0.2</span>}</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, off <span class="kw">in</span> offsets.items():</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    sub <span class="op">=</span> rq3[rq3[<span class="st">"dataset"</span>] <span class="op">==</span> name]</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, brk <span class="kw">in</span> <span class="bu">enumerate</span>(names):</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>        r <span class="op">=</span> sub[sub[<span class="st">"break"</span>] <span class="op">==</span> brk][<span class="st">"ratio"</span>]</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>        ax.scatter(np.full(<span class="bu">len</span>(r), i <span class="op">+</span> off), r, s<span class="op">=</span><span class="dv">36</span>, color<span class="op">=</span>COLORS[name],</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>                   edgecolor<span class="op">=</span><span class="st">"white"</span>, linewidth<span class="op">=</span><span class="dv">1</span>,</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>                   label<span class="op">=</span>LABELS[name] <span class="cf">if</span> i <span class="op">==</span> <span class="dv">0</span> <span class="cf">else</span> <span class="va">None</span>)</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>ax.axhline(<span class="dv">1</span>, color<span class="op">=</span><span class="st">"#666666"</span>, lw<span class="op">=</span><span class="dv">1</span>, ls<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(<span class="bu">range</span>(<span class="dv">3</span>), [nice[n] <span class="cf">for</span> n <span class="kw">in</span> names])</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Break avg / nearby weeks avg"</span>)</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Incidents per day during breaks vs. matching nearby weeks "</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>             <span class="st">"(one dot per year)"</span>, loc<span class="op">=</span><span class="st">"left"</span>, fontsize<span class="op">=</span><span class="dv">11</span>)</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>ax.legend(loc<span class="op">=</span><span class="st">"upper center"</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="op">-</span><span class="fl">0.12</span>), ncol<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>ax.grid(axis<span class="op">=</span><span class="st">"x"</span>, visible<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"figures/calendar_rq3_breaks.png"</span>, bbox_inches<span class="op">=</span><span class="st">"tight"</span>)</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="school_calendar_2_analysis_files/figure-html/cell-13-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretation (RQ3):</strong> Yes: police calls drop during every break, in every year.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Break</th>
+<th>Calls per day during break</th>
+<th>Nearby weeks</th>
+<th>Change</th>
+<th>Breaks with fewer calls</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Thanksgiving</td>
+<td>128</td>
+<td>162</td>
+<td><strong>-21%</strong></td>
+<td>4 of 4</td>
+</tr>
+<tr class="even">
+<td>Winter break</td>
+<td>147</td>
+<td>161</td>
+<td><strong>-9%</strong></td>
+<td>3 of 3</td>
+</tr>
+<tr class="odd">
+<td>Spring break</td>
+<td>155</td>
+<td>173</td>
+<td><strong>-10%</strong></td>
+<td>4 of 4</td>
+</tr>
+</tbody>
+</table>
+<p>All three drops have p ≤ 0.001.</p>
+<p><strong>Spring break is the key result.</strong> Thanksgiving and winter break are holidays for the whole city, so part of their drop has nothing to do with students. Spring break is <em>not</em> a city-wide holiday: for most Berkeley residents it is a normal week. A consistent 10% drop in calls during that week, in all four years, is the strongest evidence in this analysis that students leaving town changes police activity.</p>
+<p>Collisions also fall during almost every break (often by 25-50%), which fits fewer people driving and walking near campus. Crime cases fall during Thanksgiving in all four years, but during spring and winter break the crime results are mixed (some years up, some down).</p>
+</section>
+<section id="assumptions-and-limitations" class="level2">
+<h2 class="anchored" data-anchor-id="assumptions-and-limitations">Assumptions and limitations</h2>
+<ul>
+<li><strong>Reported, not actual, incidents.</strong> The data shows crimes that were reported, calls that were made, and collisions that were recorded. A change can come from reporting habits, not only from how much happens.</li>
+<li><strong>Campus is mostly UCPD territory.</strong> Many incidents on the UC Berkeley campus are handled by the UC Police Department, not BPD, so they are not in these datasets. The analysis is about the city around campus.</li>
+<li><strong>Students are not the only thing that changes.</strong> Summer also differs in weather, daylight, tourism, and city-wide vacations. Thanksgiving and winter break are holidays for everyone, so they cannot isolate the effect of students. Spring break and move-in week are cleaner comparisons.</li>
+<li><strong>The permutation test treats days as exchangeable.</strong> Neighboring days are related, and there are seasonal trends, so p-values are approximate. That is why I also check whether each result appears in every year.</li>
+<li><strong>Spring 2022 started remote.</strong> Most classes were online Jan 18-28, 2022, which slightly blurs the first weeks of that semester.</li>
+<li><strong>Small counts.</strong> Collisions average only a few per day, so collision results are noisier than crime and call results.</li>
+</ul>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>The UC Berkeley calendar has a <strong>clear effect on police activity</strong> and a <strong>smaller, less consistent effect on crime</strong>.</p>
+<ol type="1">
+<li><strong>Semester vs.&nbsp;summer:</strong> reported crime is about 4% higher during the semester, but not in every year. The increase is concentrated in felony theft and residential burglary (+15% each), crime types that fit a larger student population.</li>
+<li><strong>Move-in:</strong> collisions rise about 12% in the three weeks after the fall semester begins (3 of 4 years), but the difference is not statistically clear (p = 0.27). Calls for service rise 10% in every year (p &lt; 0.001).</li>
+<li><strong>Breaks:</strong> calls for service drop during every Thanksgiving (-21%), winter break (-9%), and spring break (-10%). Spring break gives the cleanest evidence, because it is not a holiday for the rest of the city.</li>
+</ol>
+<p>Overall, the student calendar is visible most clearly in <strong>how often people call the police</strong>, while effects on <strong>reported crime</strong> are modest and depend on the crime type.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
