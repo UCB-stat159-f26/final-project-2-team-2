@@ -1,0 +1,4 @@
+dataset,before_avg,after_avg,ratio,p_value,years_with_increase
+collisions,2.429,2.714,1.118,0.267,3
+crime,30.393,30.952,1.018,0.627,2
+calls,168.738,185.464,1.099,0.0,4

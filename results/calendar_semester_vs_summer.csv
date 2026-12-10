@@ -1,0 +1,4 @@
+dataset,semester_avg,summer_avg,ratio,p_value
+crime,29.474,28.411,1.037,0.014
+calls,174.683,164.592,1.061,0.0
+collisions,2.522,2.181,1.156,0.001
