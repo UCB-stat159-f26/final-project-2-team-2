@@ -71,3 +71,12 @@ def test_day_hour_counts():
     assert table.shape == (7, 24)
     assert table.values.sum() == len(df)
     assert table.loc["Saturday", 22] == 3
+
+
+def test_add_time_columns_converts_utc_to_berkeley_time():
+    # 02:29 UTC on Monday Nov 16 is 6:29pm Sunday Nov 15 in Berkeley
+    df = pd.DataFrame({"occurred": ["2026/11/16 02:29:00+00"]})
+    out = add_time_columns(df, "occurred")
+    assert out.loc[0, "day_name"] == "Sunday"
+    assert out.loc[0, "hour"] == 18
+    assert out.loc[0, "is_weekend"]

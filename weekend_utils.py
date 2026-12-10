@@ -37,7 +37,10 @@ def add_time_columns(df, date_col):
     """
     df = df.copy()
     text = df[date_col].astype(str).str.replace(r"[+-]\d{2}:\d{2}$", "", regex=True)
-    df["datetime"] = pd.to_datetime(text, errors="coerce")
+    dt = pd.to_datetime(text, errors="coerce", format="mixed")
+    if dt.dt.tz is not None:
+        dt = dt.dt.tz_convert("America/Los_Angeles").dt.tz_localize(None)
+    df["datetime"] = dt
     df = df.dropna(subset=["datetime"])
     df["date"] = df["datetime"].dt.normalize()
     df["day_name"] = df["datetime"].dt.day_name()
