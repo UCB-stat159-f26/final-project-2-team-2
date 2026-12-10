@@ -1,0 +1,4 @@
+break,number_of_breaks,break_avg,nearby_avg,ratio,p_value,breaks_with_fewer_calls
+spring_break,4,155.25,173.014,0.897,0.001,4
+thanksgiving_break,4,128.4,162.35,0.791,0.0,4
+winter_break,3,146.688,161.269,0.91,0.0,3

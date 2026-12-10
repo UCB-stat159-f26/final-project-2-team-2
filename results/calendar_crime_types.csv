@@ -1,0 +1,16 @@
+type,semester,summer,ratio
+Domestic violence,0.721,0.775,0.93
+Narcotics Violation,0.634,0.674,0.94
+Burglary Auto,3.113,3.227,0.965
+Assault/Battery Misdemeanor,1.548,1.54,1.005
+Disturbance,2.649,2.602,1.018
+Vehicle Stolen,2.667,2.615,1.02
+Theft Misdemeanor (Under $950),4.747,4.646,1.022
+Theft from Auto,1.576,1.522,1.036
+Fraud/Forgery,1.0,0.961,1.04
+Burglary Commercial,1.161,1.111,1.045
+Robbery,0.733,0.7,1.046
+Vehicle Code Violation,0.71,0.677,1.048
+Vandalism,1.615,1.537,1.051
+Theft Felony (over $950),2.175,1.889,1.152
+Burglary Residential,1.444,1.253,1.152
