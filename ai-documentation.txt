@@ -15,3 +15,14 @@ and generating code and documentation drafts.
 
 The analysis is based on publicly available data from
 the Berkeley Police Department.
+
+December 11, 2026 - Violet Bandek
+
+After receiving feedback from our GSI, I used ChatGPT
+to help improve code readability and organization,
+including comments, reusable functions, docstrings,
+and automated tests. I ran the updated notebook and
+verified that all 27 project tests passed and that
+the main findings remained consistent with the
+original analysis.
+
