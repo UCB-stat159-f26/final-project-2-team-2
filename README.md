@@ -1,16 +1,26 @@
 # Berkeley Public Safety Trends
 
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-2-team-2/main)
+
+**Project Website:** https://ucb-stat159-f26.github.io/final-project-2-team-2/
+
 ## Project Overview
 
-This project explores patterns in public safety and police activity in Berkeley, California, using publicly available data from the Berkeley Police Department Transparency Hub.
+This project explores temporal patterns in public safety and recorded police activity in Berkeley, California, using publicly available data from the Berkeley Police Department Transparency Hub.
 
-Our goal is to understand how police activity varies across different times of day, days of the week, and periods of the academic calendar.
+Our goal is to understand how recorded public safety activity varies across different times of day, days of the week, and periods of the University of California, Berkeley academic calendar.
+
+## Authors
+
+- Violet Bandek
+- Hasti Kaboli
+- Kira Patel
 
 ## Research Areas
 
-- After Dark Analysis: Examines police stops and calls for service across daylight and nighttime hours.
-- Weekend vs. Weekday Analysis: Investigates differences in police activity between weekdays and weekends.
-- Academic Calendar Analysis: Explores relationships between the academic calendar and public safety activity.
+- **After Dark Analysis:** Examines hourly patterns in police stops and calls for service and compares exposure-adjusted incident rates during daylight and darkness.
+- **Weekend vs. Weekday Analysis:** Investigates differences in recorded police activity between weekdays and weekends.
+- **Academic Calendar Analysis:** Explores relationships between academic semesters, university breaks, and recorded public safety activity.
 
 ## Data Sources
 
@@ -18,44 +28,94 @@ Data are obtained from the Berkeley Police Department Transparency Hub:
 
 https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/
 
-The project uses three categories of data:
+The project examines the following categories of data:
 
 - Police Stops
 - Calls for Service
-- Arrests
+- Crime and Arrests
+- Traffic Collisions
 
 Individual analyses may use different dataset versions and reporting periods. These differences should be considered when comparing results.
 
+Some original datasets must be obtained separately from the source before executing the corresponding analysis notebooks.
+
 ## Environment Setup
 
-This project uses Python and Conda. To create or update the project environment, run:
+This project uses Python and Conda.
 
-    make env
+Clone the repository:
+
+```bash
+git clone https://github.com/UCB-stat159-f26/final-project-2-team-2.git
+cd final-project-2-team-2
+```
+
+Create or update the project environment:
+
+```bash
+make env
+```
+
+Activate the environment:
+
+```bash
+conda activate berkeley-public-safety
+```
 
 ## Running the Analysis
 
-To execute the analysis notebooks, run:
+After obtaining the required datasets, execute the analysis notebooks:
 
-    make all
+```bash
+make all
+```
 
 ## Testing
 
-To run the automated tests after creating the environment:
+Run the automated tests:
 
-    conda run -n berkeley-public-safety python -m pytest
+```bash
+conda run -n berkeley-public-safety python -m pytest
+```
+
+## Website
+
+The project website is generated using Quarto and hosted on GitHub Pages.
+
+With Quarto installed, render the website using:
+
+```bash
+quarto render --no-execute
+```
+
+Preview the website locally:
+
+```bash
+quarto preview --no-execute
+```
 
 ## Reproducibility
 
-The project includes an environment.yml file, a Makefile, documented functions, automated tests, and saved visualizations to support reproducible research.
+The project includes an environment configuration, Makefile, documented reusable functions, automated tests, analysis notebooks, saved intermediate results, and visualizations to support reproducible research.
+
+The main narrative is contained in `index.ipynb`. Author contributions and individual reflections are documented in `contributions_and_reflections.ipynb`.
+
+AI assistance is documented in `ai-documentation.txt`.
 
 ## Limitations
 
-Police stops, arrests, and calls for service reflect recorded police activity and reported incidents. They do not necessarily measure all criminal activity or overall public safety.
+Recorded police activity does not necessarily measure all criminal activity or individual safety. Observed patterns may reflect reporting behavior, enforcement priorities, population activity, and transportation patterns.
 
-Differences in reporting periods, data collection methods, and missing observations may affect comparisons.
+Differences in reporting periods, data collection methods, and missing observations may affect comparisons. Our findings are descriptive and should not be interpreted as causal relationships.
+
+## License
+
+See the `LICENSE` file for licensing conditions. Third-party datasets remain subject to their respective source terms.
 
 ## Course
 
 STAT 159/259: Reproducible and Collaborative Data Science
+
 University of California, Berkeley
+
 Fall 2026

@@ -11,3 +11,13 @@ __pycache__/
 # Local virtual environments
 .venv/
 venv/
+
+/.quarto/
+**/*.quarto_ipynb
+
+# Generated Quarto website
+/_site/
+/site_libs/
+
+# Accidental duplicate files
+* 2.*
