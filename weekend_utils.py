@@ -4,8 +4,13 @@ Functions for Kira's question: Are weekends more dangerous than weekdays?
 Used in weekend_analysis.ipynb. Tested in tests/test_weekend_utils.py.
 """
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+
+# days in order so tables and charts go mon -> sun
+DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday",
+        "Friday", "Saturday", "Sunday"]
 
 
 def add_time_columns(df, date_col):
@@ -30,23 +35,59 @@ def add_time_columns(df, date_col):
 
     Notes
     -----
-    Some BPD files end each timestamp with a timezone offset such as
-    "-08:00" (winter) or "-07:00" (daylight saving). The time before the
-    offset is already Berkeley local time, so we remove the offset and
-    keep the local time.
+    BPD files store times in different ways:
+    - Some end with a local offset such as "-08:00" (winter) or "-07:00"
+      (daylight saving). The time before the offset is already Berkeley
+      local time, so we remove the offset and keep that time.
+    - Some are in UTC and end with "+00". We convert those to Berkeley
+      time (America/Los_Angeles) so hours and weekdays are correct.
     """
+    # copy so we don't mess up the original data
     df = df.copy()
+
+    # get rid of the "-08:00" / "-07:00" at the end of the times
     text = df[date_col].astype(str).str.replace(r"[+-]\d{2}:\d{2}$", "", regex=True)
+
+    # turn the text into real dates (bad ones become blank)
     dt = pd.to_datetime(text, errors="coerce", format="mixed")
+
+    # arrests are in UTC ("+00"), so switch them to berkeley time
     if dt.dt.tz is not None:
         dt = dt.dt.tz_convert("America/Los_Angeles").dt.tz_localize(None)
     df["datetime"] = dt
+
+    # drop rows where the date didn't work
     df = df.dropna(subset=["datetime"])
-    df["date"] = df["datetime"].dt.normalize()
-    df["day_name"] = df["datetime"].dt.day_name()
-    df["hour"] = df["datetime"].dt.hour
-    df["is_weekend"] = df["datetime"].dt.day_of_week >= 5
+
+    # new columns we use later
+    df["date"] = df["datetime"].dt.normalize()            # just the date, no time
+    df["day_name"] = df["datetime"].dt.day_name()         # like "Saturday"
+    df["hour"] = df["datetime"].dt.hour                   # hour 0-23
+    df["is_weekend"] = df["datetime"].dt.day_of_week >= 5  # sat = 5, sun = 6
     return df
+
+
+def filter_years(df, start, end):
+    """
+    Keep only rows between two dates, so datasets cover the same period.
+
+    Parameters
+    ----------
+    df : pandas.DataFrame
+        Output of add_time_columns.
+    start : str
+        First date to keep, e.g. "2016-01-01" (included).
+    end : str
+        Date to stop at, e.g. "2020-01-01" (not included).
+
+    Returns
+    -------
+    pandas.DataFrame
+        Rows with start <= datetime < end.
+    """
+    # True for rows inside the dates we want
+    in_range = (df["datetime"] >= start) & (df["datetime"] < end)
+    return df[in_range]
 
 
 def count_per_day(df):
@@ -64,10 +105,14 @@ def count_per_day(df):
         One row per day with columns 'date' (datetime), 'count' (int),
         and 'is_weekend' (bool).
     """
+    # count incidents on each date
     counts = df.groupby("date").size()
+
+    # add days with 0 incidents too, otherwise the averages come out too high
     all_days = pd.date_range(counts.index.min(), counts.index.max(), freq="D")
     counts = counts.reindex(all_days, fill_value=0)
 
+    # make a table and mark which days are weekends
     daily = pd.DataFrame({"date": all_days, "count": counts.values})
     daily["is_weekend"] = daily["date"].dt.day_of_week >= 5
     return daily
@@ -92,6 +137,7 @@ def weekend_vs_weekday(daily):
         'ratio' (float, weekend_avg / weekday_avg). A ratio above 1 means
         weekends have more incidents per day.
     """
+    # average per weekday and per weekend day (~ means "not")
     weekday_avg = daily[~daily["is_weekend"]]["count"].mean()
     weekend_avg = daily[daily["is_weekend"]]["count"].mean()
     return {
@@ -127,20 +173,25 @@ def permutation_test(daily, n_repeats=5000, seed=159):
         'simulated_diffs' (numpy.ndarray of the shuffled differences,
         useful for plotting a histogram).
     """
+    # set the seed so we get the same results every time
     rng = np.random.default_rng(seed)
     counts = daily["count"].values
     labels = daily["is_weekend"].values
 
     def diff_in_means(lab):
+        """Weekend average minus weekday average."""
         return counts[lab].mean() - counts[~lab].mean()
 
+    # the real difference in our data
     observed_diff = diff_in_means(labels)
 
+    # shuffle the weekend labels a bunch of times and save each difference
     simulated_diffs = np.zeros(n_repeats)
     for i in range(n_repeats):
         shuffled = rng.permutation(labels)
         simulated_diffs[i] = diff_in_means(shuffled)
 
+    # p-value = how often a shuffle was as big as the real difference
     p_value = np.mean(np.abs(simulated_diffs) >= abs(observed_diff))
     return {
         "observed_diff": observed_diff,
@@ -163,7 +214,108 @@ def day_hour_counts(df):
     pandas.DataFrame
         7 rows (Monday to Sunday) by 24 columns (hours 0-23) of counts.
     """
-    days = ["Monday", "Tuesday", "Wednesday", "Thursday",
-            "Friday", "Saturday", "Sunday"]
+    # count incidents for each day + hour combo
     table = pd.crosstab(df["day_name"], df["hour"])
-    return table.reindex(index=days, columns=range(24), fill_value=0)
+
+    # put days in order and fill missing hours with 0
+    return table.reindex(index=DAYS, columns=range(24), fill_value=0)
+
+
+def average_by_day_of_week(daily):
+    """
+    Average number of incidents for each day of the week.
+
+    Shows Friday on its own, since our weekend definition (Sat and Sun)
+    counts Friday as a weekday.
+
+    Parameters
+    ----------
+    daily : pandas.DataFrame
+        Output of count_per_day.
+
+    Returns
+    -------
+    pandas.Series
+        Average daily count indexed by day name, Monday to Sunday.
+    """
+    # average count for each day of the week
+    by_day = daily.groupby(daily["date"].dt.day_name())["count"].mean()
+
+    # put days in order (not alphabetical)
+    return by_day.reindex(DAYS)
+
+
+def plot_permutation_hist(test, title, save_path=None):
+    """
+    Histogram of shuffled differences with the observed difference marked.
+
+    Parameters
+    ----------
+    test : dict
+        Output of permutation_test.
+    title : str
+        Chart title, e.g. the dataset name.
+    save_path : str or None, optional
+        If given, the figure is saved to this file path.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes of the plot.
+    """
+    fig, ax = plt.subplots(figsize=(6, 3.5))
+
+    # blue bars = differences from shuffling (just chance)
+    ax.hist(test["simulated_diffs"], bins=40)
+
+    # red line = our real difference
+    ax.axvline(test["observed_diff"], color="red", label="observed")
+
+    ax.set_title(f"{title}: shuffled weekend minus weekday differences")
+    ax.set_xlabel("Difference in average incidents per day")
+    ax.legend()
+    fig.tight_layout()
+
+    # save it so the main notebook can use it
+    if save_path is not None:
+        fig.savefig(save_path, dpi=150)
+    return ax
+
+
+def plot_heatmap(table, title, save_path=None):
+    """
+    Heatmap of incident counts by day of week (rows) and hour (columns).
+
+    Parameters
+    ----------
+    table : pandas.DataFrame
+        Output of day_hour_counts.
+    title : str
+        Chart title, e.g. the dataset name.
+    save_path : str or None, optional
+        If given, the figure is saved to this file path.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes of the plot.
+    """
+    fig, ax = plt.subplots(figsize=(10, 3.5))
+
+    # color = how many incidents at that day and hour
+    image = ax.imshow(table, aspect="auto", cmap="viridis")
+    fig.colorbar(image, ax=ax, label="Number of incidents")
+
+    # label days and hours
+    ax.set_yticks(range(len(table.index)))
+    ax.set_yticklabels(table.index)
+    ax.set_xticks(range(len(table.columns)))
+    ax.set_xticklabels(table.columns)
+    ax.set_xlabel("Hour of day")
+    ax.set_title(f"{title}: incidents by day and hour")
+    fig.tight_layout()
+
+    # save it so the main notebook can use it
+    if save_path is not None:
+        fig.savefig(save_path, dpi=150)
+    return ax

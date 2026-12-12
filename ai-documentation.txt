@@ -26,3 +26,28 @@ verified that all 27 project tests passed and that
 the main findings remained consistent with the
 original analysis.
 
+AI Documentation - Kira Patel (Weekend vs. Weekday Analysis)
+
+Tool used: Claude
+
+How I used it:
+
+1. Git and setup help
+   - Fixing GitHub authentication errors (personal access tokens, 403 errors)
+
+2. Code
+   - Claude assisted in helping me write the functions in weekend_utils.py as well as including some of the docstrings 
+   - also helped me set up the  pytest tests in tests/test_weekend_utils.py
+- (date parsing, daily counts, weekend vs. weekday comparison,
+     permutation test, day/hour table, day-of-week averages, plotting
+     functions)
+   - Claude helped debug data issues: timezone offsets in the calls data, UTC times in the arrests data, and pandas deprecation warnings
+
+What I did myself:
+   - Downloaded the datasets and ran all the analysis
+   - Mapped out how to approach this analysis
+   - Checked that the results and charts made sense
+   - wrote some code analaysis on the given datasets 
+   - Wrote the interpretations and conclusion
+   - Reviewed and edited the code comments and write up
+   - All code was run and checked by me, and the tests pass
