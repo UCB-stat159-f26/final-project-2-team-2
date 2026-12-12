@@ -39,6 +39,17 @@ Individual analyses may use different dataset versions and reporting periods. Th
 
 Some original datasets must be obtained separately from the source before executing the corresponding analysis notebooks.
 
+### Academic Calendar Analysis Data
+
+The Academic Calendar analysis is fully reproducible from this repository:
+
+- `school_calendar_1_data.ipynb` downloads the three datasets it uses directly from the Transparency Hub's data service, so no manual download is needed:
+  - Crime: [Berkeley PD Cases 2016 to Current](https://services7.arcgis.com/vIHhVXjE1ToSg0Fz/arcgis/rest/services/Berkeley_PD_Cases_2016_to_Current/FeatureServer/0)
+  - Calls for Service: [callsforservice_csv](https://services7.arcgis.com/vIHhVXjE1ToSg0Fz/arcgis/rest/services/callsforservice_csv/FeatureServer/0)
+  - Traffic Collisions: [Collision Data (2011 to Current)](https://services7.arcgis.com/vIHhVXjE1ToSg0Fz/arcgis/rest/services/Collision_Data_(2011_to_Current)/FeatureServer/0)
+- Copies of the 2022–2025 subsets are stored in `data/calendar_crime.csv`, `data/calendar_calls.csv`, and `data/calendar_collisions.csv`. When these files exist, the notebook uses them instead of downloading again.
+- `data/uc_berkeley_academic_calendar.csv` contains the UC Berkeley academic calendar for 2022–2025, compiled from the Office of the Registrar's academic calendars (https://registrar.berkeley.edu/calendars/academic-calendar).
+
 ## Environment Setup
 
 This project uses Python and Conda.
