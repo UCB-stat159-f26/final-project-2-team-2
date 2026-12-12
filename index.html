@@ -134,9 +134,7 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#berkeley-public-safety-trends" id="toc-berkeley-public-safety-trends" class="nav-link active" data-scroll-target="#berkeley-public-safety-trends">Berkeley Public Safety Trends</a>
-  <ul class="collapse">
-  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a>
   <ul class="collapse">
   <li><a href="#research-objectives" id="toc-research-objectives" class="nav-link" data-scroll-target="#research-objectives">Research Objectives</a></li>
   <li><a href="#significance-of-the-study" id="toc-significance-of-the-study" class="nav-link" data-scroll-target="#significance-of-the-study">Significance of the Study</a></li>
@@ -153,23 +151,56 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#daylight-versus-darkness-results" id="toc-daylight-versus-darkness-results" class="nav-link" data-scroll-target="#daylight-versus-darkness-results">Daylight Versus Darkness Results</a></li>
   <li><a href="#interpretation-and-limitations" id="toc-interpretation-and-limitations" class="nav-link" data-scroll-target="#interpretation-and-limitations">Interpretation and Limitations</a></li>
   </ul></li>
-  <li><a href="#weekday-and-weekend-analysis" id="toc-weekday-and-weekend-analysis" class="nav-link" data-scroll-target="#weekday-and-weekend-analysis">Weekday and Weekend Analysis</a></li>
-  <li><a href="#academic-calendar-analysis" id="toc-academic-calendar-analysis" class="nav-link" data-scroll-target="#academic-calendar-analysis">Academic Calendar Analysis</a></li>
+  <li><a href="#weekday-and-weekend-analysis" id="toc-weekday-and-weekend-analysis" class="nav-link" data-scroll-target="#weekday-and-weekend-analysis">Weekday and Weekend Analysis</a>
+  <ul class="collapse">
+  <li><a href="#research-motivation-1" id="toc-research-motivation-1" class="nav-link" data-scroll-target="#research-motivation-1">Research Motivation</a></li>
+  <li><a href="#research-question" id="toc-research-question" class="nav-link" data-scroll-target="#research-question">Research Question</a></li>
+  <li><a href="#data-and-preprocessing-1" id="toc-data-and-preprocessing-1" class="nav-link" data-scroll-target="#data-and-preprocessing-1">Data and Preprocessing</a></li>
+  <li><a href="#average-incidents-per-day" id="toc-average-incidents-per-day" class="nav-link" data-scroll-target="#average-incidents-per-day">Average Incidents per Day</a></li>
+  <li><a href="#permutation-test" id="toc-permutation-test" class="nav-link" data-scroll-target="#permutation-test">Permutation Test</a></li>
+  <li><a href="#when-during-the-week" id="toc-when-during-the-week" class="nav-link" data-scroll-target="#when-during-the-week">When During the Week</a></li>
+  <li><a href="#interpretation-and-limitations-1" id="toc-interpretation-and-limitations-1" class="nav-link" data-scroll-target="#interpretation-and-limitations-1">Interpretation and Limitations</a></li>
+  </ul></li>
+  <li><a href="#academic-calendar-analysis" id="toc-academic-calendar-analysis" class="nav-link" data-scroll-target="#academic-calendar-analysis">Academic Calendar Analysis</a>
+  <ul class="collapse">
+  <li><a href="#research-motivation-2" id="toc-research-motivation-2" class="nav-link" data-scroll-target="#research-motivation-2">Research Motivation</a></li>
+  <li><a href="#research-questions-1" id="toc-research-questions-1" class="nav-link" data-scroll-target="#research-questions-1">Research Questions</a></li>
+  <li><a href="#data-and-preprocessing-2" id="toc-data-and-preprocessing-2" class="nav-link" data-scroll-target="#data-and-preprocessing-2">Data and Preprocessing</a></li>
+  <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a></li>
+  <li><a href="#overview-weekly-activity-and-the-academic-calendar" id="toc-overview-weekly-activity-and-the-academic-calendar" class="nav-link" data-scroll-target="#overview-weekly-activity-and-the-academic-calendar">Overview: Weekly Activity and the Academic Calendar</a></li>
+  <li><a href="#semester-versus-summer" id="toc-semester-versus-summer" class="nav-link" data-scroll-target="#semester-versus-summer">Semester Versus Summer</a></li>
+  <li><a href="#students-returning-in-august" id="toc-students-returning-in-august" class="nav-link" data-scroll-target="#students-returning-in-august">Students Returning in August</a></li>
+  <li><a href="#university-breaks" id="toc-university-breaks" class="nav-link" data-scroll-target="#university-breaks">University Breaks</a></li>
+  <li><a href="#interpretation-and-limitations-2" id="toc-interpretation-and-limitations-2" class="nav-link" data-scroll-target="#interpretation-and-limitations-2">Interpretation and Limitations</a></li>
+  </ul></li>
   <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   <li><a href="#reproduce-our-analysis" id="toc-reproduce-our-analysis" class="nav-link" data-scroll-target="#reproduce-our-analysis">Reproduce Our Analysis</a></li>
-  </ul></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Berkeley Public Safety Trends</h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
 
-<section id="berkeley-public-safety-trends" class="level1">
-<h1>Berkeley Public Safety Trends</h1>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
 <p>STAT 159/259 — Fall 2026 <strong>Authors:</strong> Violet Bandek, Hasti Kaboli, and Kira Patel</p>
 <p>University of California, Berkeley</p>
 <section id="introduction" class="level2">
@@ -308,29 +339,378 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="weekday-and-weekend-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="weekday-and-weekend-analysis">Weekday and Weekend Analysis</h2>
-<p>The saved results show that average daily calls for service decrease from 213.61 on weekdays to 202.47 on weekends, while police stops increase from 29.67 to 33.06.</p>
+<section id="research-motivation-1" class="level3">
+<h3 class="anchored" data-anchor-id="research-motivation-1">Research Motivation</h3>
+<p>Weekends are often assumed to be more dangerous because of nightlife, people being out later, and routines that differ from the work and school week. This analysis tests whether recorded public safety activity in Berkeley is actually higher on weekends once the different number of weekdays and weekend days is taken into account.</p>
+</section>
+<section id="research-question" class="level3">
+<h3 class="anchored" data-anchor-id="research-question">Research Question</h3>
+<p>Do calls for service, police stops, and arrests happen more often per day on weekends (Saturday and Sunday) than on weekdays?</p>
+</section>
+<section id="data-and-preprocessing-1" class="level3">
+<h3 class="anchored" data-anchor-id="data-and-preprocessing-1">Data and Preprocessing</h3>
+<p>This analysis uses three publicly available datasets from the Berkeley Police Department Transparency Initiative:</p>
+<ul>
+<li><strong>Calls for Service:</strong> Requests for police assistance, with incident creation timestamps.</li>
+<li><strong>Police Stops:</strong> Records of police enforcement stops, with stop timestamps.</li>
+<li><strong>Arrests Log:</strong> Records of individual arrests, with arrest timestamps.</li>
+</ul>
+<p>Calls and stops were restricted to January 1, 2016, through December 31, 2019, the four full years covered by both downloaded files. This window also leaves out 2020, when the COVID-19 pandemic changed policing and call patterns. This is a different period than the After Dark analysis (2024 to 2025), so results from the two sections should not be compared directly. The arrests log covers only October 31 through November 25, 2026, so it is treated as a short recent snapshot.</p>
+<p>The datasets stored timestamps differently. Calls ended with a local time offset (-08:00 or -07:00), which was removed to keep Berkeley local time. Arrest times were recorded in UTC and were converted to Berkeley time using the America/Los_Angeles time zone, so that hours and days of the week are correct. Ninety-five calls (about 0.02%) with unreadable timestamps were dropped. After filtering, the analysis included 307,428 calls, 44,762 stops, and 176 arrests. Saturday and Sunday were counted as weekend days.</p>
+<p>Incidents were counted for every calendar day in each period, including days with no recorded incidents, so that daily averages are not inflated.</p>
+</section>
+<section id="average-incidents-per-day" class="level3">
+<h3 class="anchored" data-anchor-id="average-incidents-per-day">Average Incidents per Day</h3>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/weekend_vs_weekday_bar.png" class="img-fluid figure-img"></p>
 <figcaption>Weekday versus weekend</figcaption>
 </figure>
 </div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/weekend_ratio.png" class="img-fluid figure-img"></p>
+<figcaption>Weekend to weekday ratio</figcaption>
+</figure>
+</div>
+<p>The bar chart compares the average number of incidents per weekday and per weekend day. Because calls for service far outnumber stops and arrests, the second chart divides each dataset’s weekend average by its weekday average. This puts all three datasets on the same scale, and the dashed line at 1 marks no difference.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Recorded Activity</th>
+<th style="text-align: right;">Weekday avg</th>
+<th style="text-align: right;">Weekend avg</th>
+<th style="text-align: right;">Ratio</th>
+<th style="text-align: right;">Difference</th>
+<th style="text-align: right;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Calls for service</td>
+<td style="text-align: right;">213.61</td>
+<td style="text-align: right;">202.47</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">-11.14</td>
+<td style="text-align: right;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td>Police stops</td>
+<td style="text-align: right;">29.67</td>
+<td style="text-align: right;">33.06</td>
+<td style="text-align: right;">1.11</td>
+<td style="text-align: right;">+3.39</td>
+<td style="text-align: right;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td>Arrests</td>
+<td style="text-align: right;">7.50</td>
+<td style="text-align: right;">5.12</td>
+<td style="text-align: right;">0.68</td>
+<td style="text-align: right;">-2.38</td>
+<td style="text-align: right;">0.10</td>
+</tr>
+</tbody>
+</table>
+<p>We compared averages per day because each week has five weekdays and only two weekend days. A ratio of 1 means the two daily averages were equal. Police stops were the only category above 1. The ratio of 1.11 means police made about 11% more stops on an average weekend day, while the ratio of 0.95 for calls means Berkeley recorded about 5% fewer calls per day on weekends. Calls for service can start with a resident asking for help, while officers decide when to make stops. The increase in stops could therefore reflect where and when officers focused their patrols. Arrests had the largest percentage drop at about 32% (ratio of 0.68), though the arrest data cover only three and a half weeks.</p>
+</section>
+<section id="permutation-test" class="level3">
+<h3 class="anchored" data-anchor-id="permutation-test">Permutation Test</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/permutation_calls_for_service.png" class="img-fluid figure-img"></p>
+<figcaption>Calls permutation test</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/permutation_stops.png" class="img-fluid figure-img"></p>
+<figcaption>Stops permutation test</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/permutation_arrests.png" class="img-fluid figure-img"></p>
+<figcaption>Arrests permutation test</figcaption>
+</figure>
+</div>
+<p>To test whether the weekend differences could be due to chance, we used a permutation test. The null hypothesis is that whether a day is a weekend has no effect on the number of incidents. Each histogram shows the differences produced by shuffling the weekend labels 5,000 times (random seed 159), and the red line marks the observed difference.</p>
+<p>We shuffled the weekend and weekday labels 5,000 times to see how much the daily averages could differ if the labels were interchangeable. In the calls and stops histograms, the red line falls outside the blue bars. That means none of the shuffles produced a difference as extreme as the one we observed for either dataset. Weekend days averaged 11.14 fewer calls and 3.39 more stops than weekdays (p &lt; 0.001 for both). For calls, that difference was only about 5% of the weekday average, even though it stood out clearly in the test. For arrests, the red line falls within the blue bars, so a difference as large as the observed 2.38 fewer arrests per weekend day was plausible under shuffling (p = 0.1014). The test assumes days are interchangeable under the null hypothesis, which may be less reasonable if holidays or special events change how busy certain days are.</p>
+</section>
+<section id="when-during-the-week" class="level3">
+<h3 class="anchored" data-anchor-id="when-during-the-week">When During the Week</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/heatmap_calls_for_service.png" class="img-fluid figure-img"></p>
+<figcaption>Calls by day and hour</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/heatmap_stops.png" class="img-fluid figure-img"></p>
+<figcaption>Stops by day and hour</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/heatmap_arrests.png" class="img-fluid figure-img"></p>
+<figcaption>Arrests by day and hour</figcaption>
+</figure>
+</div>
+<p>Each heatmap has seven rows for the days of the week and 24 columns for the hours of the day, and each cell shows the number of incidents recorded at that day and hour. Each dataset has its own color scale because their overall counts differ greatly. Over 2016 to 2019, each day of the week appears 208 or 209 times, so the raw counts can be compared across days.</p>
+<p>Friday and Saturday nights were among the busiest times for both calls and stops, especially around 10 p.m. The clearest peak was in police stops on Friday at 10 p.m. Stops were still relatively high in the first hour of Saturday, which shows that some of Friday night’s activity carries over into what our analysis counts as a weekend day. For calls, weekend daytime hours were generally quieter than weekday daytime hours, especially on Sunday. That helps explain how weekends could have busy nights and still average fewer calls per day overall. Arrests showed no clear weekend-night pattern in the short sample. The highest counts were at noon on Wednesday and Friday.</p>
+</section>
+<section id="interpretation-and-limitations-1" class="level3">
+<h3 class="anchored" data-anchor-id="interpretation-and-limitations-1">Interpretation and Limitations</h3>
+<ul>
+<li>These are <em>reported</em> incidents, not all incidents. Reporting habits may differ on weekends.</li>
+<li>Police staffing can differ by day, which affects how many stops and reports are recorded.</li>
+<li>Stops reflect police decisions, so more weekend stops could mean more patrols rather than more danger.</li>
+<li>The arrests log covers only about three and a half weeks in 2026, which is too short to draw firm conclusions and cannot be compared directly with the 2016 to 2019 calls and stops.</li>
+<li>Friday is counted as a weekday, even though Friday night is one of the busiest times, so this definition may understate the weekend effect.</li>
+<li>“Dangerous” here means more incidents per day; it does not measure severity.</li>
+</ul>
+<p>These data do not support the claim that weekends were more dangerous in Berkeley, although the heatmaps show that Friday and Saturday nights were especially busy for calls and stops. From 2016 to 2019, calls averaged 202.47 per weekend day versus 213.61 per weekday, while stops averaged 33.06 versus 29.67, and both differences were statistically significant (p &lt; 0.001 for each). More stops show increased police activity, while the three and a half week arrest sample offered limited evidence of a weekend difference (p = 0.1014). A next step would be to use several years of reported crime incidents and check whether including Friday night in the weekend changes the result.</p>
+<p>Full analysis: <a href="./weekend_analysis.html">weekend_analysis.ipynb</a></p>
+</section>
 </section>
 <section id="academic-calendar-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="academic-calendar-analysis">Academic Calendar Analysis</h2>
-<p>Average daily crime, calls for service, and collisions are higher during semesters than during summer. Calls for service also decrease during Thanksgiving, winter, and spring breaks compared with nearby periods.</p>
+<section id="research-motivation-2" class="level3">
+<h3 class="anchored" data-anchor-id="research-motivation-2">Research Motivation</h3>
+<p>UC Berkeley’s academic calendar changes who is in the city. Every August, students move into the neighborhoods around campus; every Thanksgiving, winter break, and spring break, many of them leave; and each summer, the student population drops for about three months. Because so many students live, walk, bike, and drive near campus, these regular arrivals and departures are a natural setting for asking whether recorded public safety activity in Berkeley follows the student calendar.</p>
+<p>This analysis compares recorded crime, calls for service, and traffic collisions across academic periods, with a focus on comparisons that are as fair as possible: averages per day rather than totals, results checked year by year, and break periods compared with nearby weeks that contain the same days of the week.</p>
+</section>
+<section id="research-questions-1" class="level3">
+<h3 class="anchored" data-anchor-id="research-questions-1">Research Questions</h3>
+<ol type="1">
+<li>Is reported crime higher during the academic semester than during summer?</li>
+<li>Do traffic collisions increase when students return to campus in August?</li>
+<li>Do police calls change during Thanksgiving, winter, and spring breaks?</li>
+</ol>
+</section>
+<section id="data-and-preprocessing-2" class="level3">
+<h3 class="anchored" data-anchor-id="data-and-preprocessing-2">Data and Preprocessing</h3>
+<p>This analysis uses three datasets from the Berkeley Police Department Transparency Initiative:</p>
+<ul>
+<li><strong>Crime:</strong> <em>Berkeley PD Cases 2016 to Current</em>, using the date and time each incident occurred.</li>
+<li><strong>Calls for Service:</strong> <em>callsforservice_csv</em> (2021 to current), using the time each call was created.</li>
+<li><strong>Traffic Collisions:</strong> <em>Collision Data (2011 to Current)</em>, using the date and time of each collision.</li>
+</ul>
+<p>The study period is <strong>January 1, 2022, through December 31, 2025</strong>. These are four complete years covered by all three datasets, and every semester in them was taught in person. The years 2020 and 2021 were excluded because most instruction was remote, so students were not present in Berkeley in the way the research questions assume.</p>
+<p>The datasets are downloaded directly from the Transparency Hub’s data service by <code>school_calendar_1_data.ipynb</code>, and copies of the 2022–2025 subsets are stored in <code>data/</code> so the analysis can be rerun without downloading again. The hub stores timestamps in UTC, so all times were converted to Berkeley local time (America/Los_Angeles), which accounts for daylight saving time.</p>
+<p>The crime dataset lists one row for each charge, so a single case with several charges appears several times. Rows were reduced to one per <code>Case_Number</code>, which lowered the crime data from 57,969 rows to <strong>42,206 unique cases</strong>. The final datasets contain 42,206 crime cases, <strong>246,543 calls for service</strong>, and <strong>3,426 traffic collisions</strong>.</p>
+<p>To connect each day to the student calendar, we built a day-by-day <strong>UC Berkeley academic calendar for 2022–2025</strong> (<code>data/uc_berkeley_academic_calendar.csv</code>) from the Office of the Registrar’s official academic calendars. Every day is assigned to exactly one period: welcome week, instruction, Thanksgiving break, RRR week and finals, winter break, spring break, or summer. A loading function checks that the periods have no gaps or overlaps. For the comparisons, instruction weeks plus RRR week and finals are grouped as <strong>“semester.”</strong></p>
+</section>
+<section id="methods" class="level3">
+<h3 class="anchored" data-anchor-id="methods">Methods</h3>
+<ul>
+<li><strong>Average incidents per day.</strong> Periods differ in length (summer is about three months, Thanksgiving break is five days), so every comparison uses the average number of incidents per day rather than totals. Days with zero incidents are included.</li>
+<li><strong>Permutation tests.</strong> To ask whether a difference could be due to chance, the group labels (for example, semester vs.&nbsp;summer) were shuffled 5,000 times with a fixed random seed (159), and the observed difference was compared with the shuffled differences.</li>
+<li><strong>Year-by-year checks.</strong> Each result was also computed separately for 2022, 2023, 2024, and 2025, since a real calendar effect should appear in most years, not only on average.</li>
+<li><strong>Move-in window.</strong> Collisions in the three weeks before the first day of the fall semester were compared with the three weeks after it, in each year.</li>
+<li><strong>Matched break comparisons.</strong> Each break was compared with windows of the same length just before and just after it, shifted by whole weeks (one week for Thanksgiving, two for spring break, five for winter break), so the comparison periods contain the same days of the week as the break.</li>
+</ul>
+</section>
+<section id="overview-weekly-activity-and-the-academic-calendar" class="level3">
+<h3 class="anchored" data-anchor-id="overview-weekly-activity-and-the-academic-calendar">Overview: Weekly Activity and the Academic Calendar</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/calendar_weekly_overview.png" class="img-fluid figure-img"></p>
+<figcaption>Weekly incidents with the academic calendar</figcaption>
+</figure>
+</div>
+<p>This figure shows the average number of incidents per day for each week from 2022 to 2025, with summer and breaks shaded in gray. Each dataset has its own panel because their scales differ greatly (roughly 2 collisions, 29 crime cases, and 170 calls per day).</p>
+<p>Calls for service show the clearest calendar pattern: they rise every fall when the semester begins and dip sharply at each Thanksgiving and winter break. Recorded crime also declines overall from 2022 to 2025. Because of this long-term trend, the analysis also compares periods within the same year rather than relying only on pooled averages.</p>
+</section>
+<section id="semester-versus-summer" class="level3">
+<h3 class="anchored" data-anchor-id="semester-versus-summer">Semester Versus Summer</h3>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/calendar_rq1_semester_vs_summer.png" class="img-fluid figure-img"></p>
-<figcaption>Semester versus summer</figcaption>
+<figcaption>Crime per day, semester versus summer</figcaption>
 </figure>
 </div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Dataset</th>
+<th style="text-align: right;">Semester (per day)</th>
+<th style="text-align: right;">Summer (per day)</th>
+<th style="text-align: right;">Ratio</th>
+<th style="text-align: right;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Crime cases</td>
+<td style="text-align: right;">29.47</td>
+<td style="text-align: right;">28.41</td>
+<td style="text-align: right;">1.04</td>
+<td style="text-align: right;">0.014</td>
+</tr>
+<tr class="even">
+<td>Calls for service</td>
+<td style="text-align: right;">174.68</td>
+<td style="text-align: right;">164.59</td>
+<td style="text-align: right;">1.06</td>
+<td style="text-align: right;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td>Traffic collisions</td>
+<td style="text-align: right;">2.52</td>
+<td style="text-align: right;">2.18</td>
+<td style="text-align: right;">1.16</td>
+<td style="text-align: right;">0.001</td>
+</tr>
+</tbody>
+</table>
+<p>Reported crime is about <strong>4% higher during the semester</strong> than during summer. The effect is small and not fully consistent across years: the semester was higher in 2022 (+8%), 2024 (+1%), and 2025 (+8%), but slightly lower in 2023 (−1%). Calls for service (+6%) and traffic collisions (+16%) show clearer semester increases.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/calendar_rq1_crime_types.png" class="img-fluid figure-img"></p>
+<figcaption>Crime types, semester versus summer</figcaption>
+</figure>
+</div>
+<p>Breaking crime down by type is more informative than the overall total. The two types with the largest semester increases are <strong>felony theft over $950 (+15%)</strong> and <strong>residential burglary (+15%)</strong>, both consistent with a larger population living in apartments near campus with laptops, bikes, and other valuables. In contrast, domestic violence (−7%) and narcotics violations (−6%) are lower during the semester, suggesting that they follow the year-round population rather than the student calendar.</p>
+</section>
+<section id="students-returning-in-august" class="level3">
+<h3 class="anchored" data-anchor-id="students-returning-in-august">Students Returning in August</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/calendar_rq2_move_in_collisions.png" class="img-fluid figure-img"></p>
+<figcaption>Collisions around the start of the fall semester</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dataset</th>
+<th style="text-align: right;">3 weeks before (per day)</th>
+<th style="text-align: right;">3 weeks after (per day)</th>
+<th style="text-align: right;">Change</th>
+<th style="text-align: right;">Years with an increase</th>
+<th style="text-align: right;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Traffic collisions</td>
+<td style="text-align: right;">2.43</td>
+<td style="text-align: right;">2.71</td>
+<td style="text-align: right;">+12%</td>
+<td style="text-align: right;">3 of 4</td>
+<td style="text-align: right;">0.27</td>
+</tr>
+<tr class="even">
+<td>Calls for service</td>
+<td style="text-align: right;">168.74</td>
+<td style="text-align: right;">185.46</td>
+<td style="text-align: right;">+10%</td>
+<td style="text-align: right;">4 of 4</td>
+<td style="text-align: right;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td>Crime cases</td>
+<td style="text-align: right;">30.39</td>
+<td style="text-align: right;">30.95</td>
+<td style="text-align: right;">+2%</td>
+<td style="text-align: right;">2 of 4</td>
+<td style="text-align: right;">0.63</td>
+</tr>
+</tbody>
+</table>
+<p>Collisions rise during the last week before the semester begins and peak in its first few days, and the three weeks after move-in average <strong>12% more collisions</strong> than the three weeks before. However, collisions are rare (only two to three per day), and the permutation test (p = 0.27) indicates that this difference could plausibly be due to chance. The evidence for this question is suggestive but not conclusive.</p>
+<p>The clearest change at move-in is in calls for service, which increase by <strong>10% in every year</strong>. Crime barely changes. Berkeley becomes noticeably busier when students return, but not clearly more dangerous in the first three weeks.</p>
+</section>
+<section id="university-breaks" class="level3">
+<h3 class="anchored" data-anchor-id="university-breaks">University Breaks</h3>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/calendar_rq3_breaks.png" class="img-fluid figure-img"></p>
-<figcaption>Academic breaks</figcaption>
+<figcaption>Incidents during breaks versus nearby weeks</figcaption>
 </figure>
 </div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Break</th>
+<th style="text-align: right;">Calls per day during break</th>
+<th style="text-align: right;">Calls per day in nearby weeks</th>
+<th style="text-align: right;">Change</th>
+<th style="text-align: right;">Breaks with fewer calls</th>
+<th style="text-align: right;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Thanksgiving</td>
+<td style="text-align: right;">128.4</td>
+<td style="text-align: right;">162.4</td>
+<td style="text-align: right;">−21%</td>
+<td style="text-align: right;">4 of 4</td>
+<td style="text-align: right;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td>Winter break</td>
+<td style="text-align: right;">146.7</td>
+<td style="text-align: right;">161.3</td>
+<td style="text-align: right;">−9%</td>
+<td style="text-align: right;">3 of 3</td>
+<td style="text-align: right;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td>Spring break</td>
+<td style="text-align: right;">155.3</td>
+<td style="text-align: right;">173.0</td>
+<td style="text-align: right;">−10%</td>
+<td style="text-align: right;">4 of 4</td>
+<td style="text-align: right;">0.001</td>
+</tr>
+</tbody>
+</table>
+<p>Calls for service drop during <strong>every break in every year</strong>. Thanksgiving and winter break are holidays for the whole city, so part of their decline is unrelated to students. <strong>Spring break is the most informative comparison</strong>: it is not a holiday for most Berkeley residents, yet calls fell by about 10% during spring break in all four years. This is the strongest evidence in the analysis that students leaving Berkeley changes recorded police activity.</p>
+<p>Traffic collisions also fall during nearly every break, often by 25–50%. Crime cases decline during Thanksgiving in all four years, while the results for winter and spring break are mixed.</p>
+</section>
+<section id="interpretation-and-limitations-2" class="level3">
+<h3 class="anchored" data-anchor-id="interpretation-and-limitations-2">Interpretation and Limitations</h3>
+<p>The academic calendar has a clear relationship with <strong>police calls for service</strong> and a smaller, less consistent relationship with <strong>reported crime</strong>, which is concentrated in specific crime types such as felony theft and residential burglary.</p>
+<p>Several limitations should be considered when interpreting these results:</p>
+<ul>
+<li><strong>Recorded, not actual, incidents.</strong> The data describes crimes that were reported, calls that were made, and collisions that were recorded. Changes can reflect reporting behavior as well as the number of incidents.</li>
+<li><strong>Campus jurisdiction.</strong> Many incidents on the UC Berkeley campus are handled by the UC Police Department rather than BPD, so they are not included. The analysis describes the city around campus.</li>
+<li><strong>Other seasonal differences.</strong> Summer also differs in weather, daylight, tourism, and city-wide vacations. Thanksgiving and winter break are holidays for everyone, so they cannot isolate the effect of students.</li>
+<li><strong>Approximate p-values.</strong> The permutation test treats days as interchangeable, but neighboring days are related and recorded crime declines over the study period. The year-by-year checks are therefore an important complement to the p-values.</li>
+<li><strong>Remote start in 2022.</strong> Most classes were remote from January 18 to 28, 2022, which slightly blurs the first weeks of that semester.</li>
+<li><strong>Small counts.</strong> Collisions average only two to three per day, so collision results are noisier than crime and call results.</li>
+</ul>
+<p>Finally, this analysis is descriptive and observational. It shows that recorded activity differs across academic periods, but it does not establish that students cause these differences.</p>
+<p>The full analysis is available in <a href="./school_calendar_1_data.html">Part 1: Data</a> and <a href="./school_calendar_2_analysis.html">Part 2: Analysis</a>.</p>
+</section>
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
@@ -351,7 +731,6 @@ ul.task-list li input[type="checkbox"] {
 <p><a href="https://github.com/UCB-stat159-f26/final-project-2-team-2">GitHub Repository</a></p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
