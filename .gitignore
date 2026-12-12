@@ -1,1 +1,23 @@
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Python cache files
 __pycache__/
+*.pyc
+
+# macOS system files
+.DS_Store
+
+# Local virtual environments
+.venv/
+venv/
+
+/.quarto/
+**/*.quarto_ipynb
+
+# Generated Quarto website
+/_site/
+/site_libs/
+
+# Accidental duplicate files
+* 2.*

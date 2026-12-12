@@ -1,0 +1,34 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.ipynb
+    - notebooks/after_dark.ipynb
+    - weekend_analysis.ipynb
+    - school_calendar_1_data.ipynb
+    - school_calendar_2_analysis.ipynb
+
+website:
+  title: "Berkeley Public Safety Trends"
+  navbar:
+    background: "#003262"
+    left:
+      - href: index.ipynb
+        text: Home
+      - href: notebooks/after_dark.ipynb
+        text: After Dark
+      - href: weekend_analysis.ipynb
+        text: Weekends
+      - href: school_calendar_2_analysis.ipynb
+        text: Academic Calendar
+    right:
+      - icon: github
+        href: https://github.com/UCB-stat159-f26/final-project-2-team-2
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+
+execute:
+  enabled: false

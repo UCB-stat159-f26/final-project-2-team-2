@@ -1,3 +1,31 @@
+AI Assistance Documentation
+STAT 159/259 - Final Project
+Berkeley Public Safety Trends
+
+Violet Bandek
+
+ChatGPT was used as a supplementary resource throughout
+the project to assist with brainstorming research questions,
+developing and debugging Python code, data processing,
+visualization, and reproducibility practices.
+
+AI assistance also included explanations of technical
+concepts, troubleshooting Git and Jupyter workflows,
+and generating code and documentation drafts.
+
+The analysis is based on publicly available data from
+the Berkeley Police Department.
+
+December 11, 2026 - Violet Bandek
+
+After receiving feedback from our GSI, I used ChatGPT
+to help improve code readability and organization,
+including comments, reusable functions, docstrings,
+and automated tests. I ran the updated notebook and
+verified that all 27 project tests passed and that
+the main findings remained consistent with the
+original analysis.
+
 AI Documentation - Kira Patel (Weekend vs. Weekday Analysis)
 
 Tool used: Claude
