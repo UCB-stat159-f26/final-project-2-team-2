@@ -208,15 +208,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Datasets:</strong> BPD Crime, Calls for Service, Stop Data (Berkeley Police Transparency Hub)</p>
 <p><strong>Approach:</strong> 1. Count incidents per day and compare the average weekend day to the average weekday. We use averages per day, not totals, because there are 5 weekdays and only 2 weekend days. 2. Use a permutation test to check whether the difference could be due to chance. 3. Use a day-by-hour heatmap to see <em>when</em> during the week incidents happen.</p>
 <div id="3833ef70" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> weekend_utils <span class="im">import</span> (add_time_columns, count_per_day,</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>                           weekend_vs_weekday, permutation_test, day_hour_counts)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>Path(<span class="st">"figures"</span>).mkdir(exist_ok<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>Path(<span class="st">"results"</span>).mkdir(exist_ok<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># libraries</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># my functions from weekend_utils.py</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> weekend_utils <span class="im">import</span> (add_time_columns, filter_years, count_per_day,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>                           weekend_vs_weekday, permutation_test, day_hour_counts,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>                           average_by_day_of_week, plot_permutation_hist,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>                           plot_heatmap)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># folders to save charts and tables</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>Path(<span class="st">"figures"</span>).mkdir(exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>Path(<span class="st">"results"</span>).mkdir(exist_ok<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="6a217a19-c21b-4d1f-aa6b-ceef94a3cb96" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -301,18 +306,20 @@ data/stops.csv (58951, 13)
 </div>
 <section id="load-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="load-the-data">1. Load the data</h2>
-<div id="58f8b7e8" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>datasets <span class="op">=</span> {</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Calls for Service"</span>: (<span class="st">"data/calls.csv"</span>,   <span class="st">"CreateDatetime"</span>),</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Stops"</span>:             (<span class="st">"data/stops.csv"</span>,   <span class="st">"CreateDatetime"</span>),</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Arrests"</span>:           (<span class="st">"data/arrests.csv"</span>, <span class="st">"Date_and_Time"</span>),</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> {}</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, (path, date_col) <span class="kw">in</span> datasets.items():</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    raw <span class="op">=</span> pd.read_csv(path, low_memory<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    data[name] <span class="op">=</span> add_time_columns(raw, date_col)</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(name, raw.shape, <span class="st">"-&gt;"</span>, data[name].shape)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="58f8b7e8" class="cell" data-scrolled="true" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># each dataset: (file, column with the date)</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>datasets <span class="op">=</span> {</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Calls for Service"</span>: (<span class="st">"data/calls.csv"</span>,   <span class="st">"CreateDatetime"</span>),</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Stops"</span>:             (<span class="st">"data/stops.csv"</span>,   <span class="st">"CreateDatetime"</span>),</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Arrests"</span>:           (<span class="st">"data/arrests.csv"</span>, <span class="st">"Date_and_Time"</span>),</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co"># load each file and add the day/hour/weekend columns</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> {}</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, (path, date_col) <span class="kw">in</span> datasets.items():</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    raw <span class="op">=</span> pd.read_csv(path, low_memory<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    data[name] <span class="op">=</span> add_time_columns(raw, date_col)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(name, raw.shape, <span class="st">"-&gt;"</span>, data[name].shape)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Calls for Service (429619, 12) -&gt; (429524, 17)
 Stops (58951, 13) -&gt; (58951, 18)
@@ -320,11 +327,10 @@ Arrests (176, 17) -&gt; (176, 22)</code></pre>
 </div>
 </div>
 <div id="17c63d31-2cb1-4b9f-b4db-6384173bc2c5" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># added this to keep 2016-2019 for calls and stops so both cover the same 4 full years</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># keep 2016-2019 so calls and stops cover the same years (also skips covid 2020)</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name <span class="kw">in</span> [<span class="st">"Calls for Service"</span>, <span class="st">"Stops"</span>]:</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> data[name]</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    data[name] <span class="op">=</span> df[(df[<span class="st">"datetime"</span>] <span class="op">&gt;=</span> <span class="st">"2016-01-01"</span>) <span class="op">&amp;</span> (df[<span class="st">"datetime"</span>] <span class="op">&lt;</span> <span class="st">"2020-01-01"</span>)]</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(name, <span class="st">"rows kept:"</span>, <span class="bu">len</span>(data[name]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    data[name] <span class="op">=</span> filter_years(data[name], <span class="st">"2016-01-01"</span>, <span class="st">"2020-01-01"</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(name, <span class="st">"rows kept:"</span>, <span class="bu">len</span>(data[name]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Calls for Service rows kept: 307428
 Stops rows kept: 44762</code></pre>
@@ -351,18 +357,20 @@ Name: Date_and_Time, dtype: str</code></pre>
 <section id="average-incidents-per-weekend-day-vs.-weekday" class="level2">
 <h2 class="anchored" data-anchor-id="average-incidents-per-weekend-day-vs.-weekday">2. Average incidents per weekend day vs.&nbsp;weekday</h2>
 <div id="7ef197f0" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>daily_tables <span class="op">=</span> {}</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, df <span class="kw">in</span> data.items():</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    daily <span class="op">=</span> count_per_day(df)</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    daily_tables[name] <span class="op">=</span> daily</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> weekend_vs_weekday(daily)</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    result[<span class="st">"dataset"</span>] <span class="op">=</span> name</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    rows.append(result)</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> pd.DataFrame(rows).set_index(<span class="st">"dataset"</span>).<span class="bu">round</span>(<span class="dv">2</span>)</span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>summary.to_csv(<span class="st">"results/weekend_summary.csv"</span>)</span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># count per day, then compare weekend vs weekday averages</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>daily_tables <span class="op">=</span> {}</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, df <span class="kw">in</span> data.items():</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    daily <span class="op">=</span> count_per_day(df)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    daily_tables[name] <span class="op">=</span> daily          <span class="co"># save for the permutation test</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> weekend_vs_weekday(daily)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    result[<span class="st">"dataset"</span>] <span class="op">=</span> name</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    rows.append(result)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="co"># put it in one table and save it</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> pd.DataFrame(rows).set_index(<span class="st">"dataset"</span>).<span class="bu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>summary.to_csv(<span class="st">"results/weekend_summary.csv"</span>)</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
 <div>
 
@@ -408,13 +416,14 @@ Name: Date_and_Time, dtype: str</code></pre>
 </div>
 </div>
 <div id="037bfa5a" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> summary[[<span class="st">"weekday_avg"</span>, <span class="st">"weekend_avg"</span>]].plot(kind<span class="op">=</span><span class="st">"bar"</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">4</span>))</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Average incidents per day"</span>)</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Average incidents per day: weekday vs. weekend"</span>)</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">"figures/weekend_vs_weekday_bar.png"</span>, dpi<span class="op">=</span><span class="dv">150</span>)</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># bar chart: weekday vs weekend average</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> summary[[<span class="st">"weekday_avg"</span>, <span class="st">"weekend_avg"</span>]].plot(kind<span class="op">=</span><span class="st">"bar"</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">4</span>))</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Average incidents per day"</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Average incidents per day: weekday vs. weekend"</span>)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">"figures/weekend_vs_weekday_bar.png"</span>, dpi<span class="op">=</span><span class="dv">150</span>)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -424,14 +433,15 @@ Name: Date_and_Time, dtype: str</code></pre>
 </div>
 </div>
 <div id="8ffa3749-6cc4-4957-ae86-4227be5cb012" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> summary[<span class="st">"ratio"</span>].plot(kind<span class="op">=</span><span class="st">"bar"</span>, figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>))</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>ax.axhline(<span class="dv">1</span>, color<span class="op">=</span><span class="st">"gray"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Weekend avg / weekday avg"</span>)</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Incidents per weekend day compared to a weekday"</span>)</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">"figures/weekend_ratio.png"</span>, dpi<span class="op">=</span><span class="dv">150</span>)</span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ratio chart: above 1 = more on weekends</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> summary[<span class="st">"ratio"</span>].plot(kind<span class="op">=</span><span class="st">"bar"</span>, figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>))</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>ax.axhline(<span class="dv">1</span>, color<span class="op">=</span><span class="st">"gray"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)   <span class="co"># line at 1 = no difference</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Weekend avg / weekday avg"</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Incidents per weekend day compared to a weekday"</span>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">"figures/weekend_ratio.png"</span>, dpi<span class="op">=</span><span class="dv">150</span>)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -440,32 +450,27 @@ Name: Date_and_Time, dtype: str</code></pre>
 </div>
 </div>
 </div>
-<p><strong>Interpretation:</strong> A ratio of 1 means the weekday and weekend averages were the same. Police stops were the only category above 1. Their ratio of 1.11 means police made about 11% more stops per day on weekends. Calls had a ratio of 0.95, or about 5% fewer per day on weekends. Arrests had a ratio of 0.68, or about 32% fewer, though that comparison covers only about three and a half weeks. Arrests showed the largest percentage drop of about 32%, but the sample covered only three and a half weeks, so it is hard to tell whether that pattern would hold over a longer period.</p>
+<p><strong>Interpretation:</strong> We compared averages per day because each week has five weekdays and only two weekend days. A ratio of 1 means the two daily averages were equal. Police stops were the only category above 1. The ratio of 1.11 means police made about 11% more stops on an average weekend day, while the ratio of 0.95 for calls means Berkeley recorded about 5% fewer calls per day on weekends. Calls for service can start with a resident asking for help, while officers decide when to make stops. The increase in stops could therefore reflect where and when officers focused their patrols. Arrests had the largest percentage drop at about 32% (ratio of 0.68), though the arrest data cover only three and a half weeks.</p>
 </section>
 <section id="is-the-difference-due-to-chance-permutation-test" class="level2">
 <h2 class="anchored" data-anchor-id="is-the-difference-due-to-chance-permutation-test">3. Is the difference due to chance? (Permutation test)</h2>
 <p>Null hypothesis: whether a day is a weekend has no effect on the number of incidents. We shuffle the weekend labels 5000 times (seed 159) and see how often we get a difference as large as the real one.</p>
 <div id="272c15b0" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>test_rows <span class="op">=</span> []</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, daily <span class="kw">in</span> daily_tables.items():</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    test <span class="op">=</span> permutation_test(daily, n_repeats<span class="op">=</span><span class="dv">5000</span>, seed<span class="op">=</span><span class="dv">159</span>)</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    test_rows.append({<span class="st">"dataset"</span>: name,</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>                      <span class="st">"observed_diff"</span>: <span class="bu">round</span>(test[<span class="st">"observed_diff"</span>], <span class="dv">2</span>),</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>                      <span class="st">"p_value"</span>: test[<span class="st">"p_value"</span>]})</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>))</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    plt.hist(test[<span class="st">"simulated_diffs"</span>], bins<span class="op">=</span><span class="dv">40</span>)</span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    plt.axvline(test[<span class="st">"observed_diff"</span>], color<span class="op">=</span><span class="st">"red"</span>, label<span class="op">=</span><span class="st">"observed"</span>)</span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    plt.title(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: shuffled weekend minus weekday differences"</span>)</span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    plt.xlabel(<span class="st">"Difference in average incidents per day"</span>)</span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>    plt.legend()</span>
-<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
-<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>    plt.savefig(<span class="ss">f"figures/permutation_</span><span class="sc">{</span>name<span class="sc">.</span>replace(<span class="st">' '</span>, <span class="st">'_'</span>)<span class="sc">.</span>lower()<span class="sc">}</span><span class="ss">.png"</span>, dpi<span class="op">=</span><span class="dv">150</span>)</span>
-<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
-<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>tests <span class="op">=</span> pd.DataFrame(test_rows).set_index(<span class="st">"dataset"</span>)</span>
-<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>tests.to_csv(<span class="st">"results/weekend_permutation_tests.csv"</span>)</span>
-<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>tests</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># permutation test for each dataset + histogram</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>test_rows <span class="op">=</span> []</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, daily <span class="kw">in</span> daily_tables.items():</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    test <span class="op">=</span> permutation_test(daily, n_repeats<span class="op">=</span><span class="dv">5000</span>, seed<span class="op">=</span><span class="dv">159</span>)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    file_name <span class="op">=</span> name.replace(<span class="st">" "</span>, <span class="st">"_"</span>).lower()</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    plot_permutation_hist(test, name, save_path<span class="op">=</span><span class="ss">f"figures/permutation_</span><span class="sc">{</span>file_name<span class="sc">}</span><span class="ss">.png"</span>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    test_rows.append({<span class="st">"dataset"</span>: name,</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>                      <span class="st">"observed_diff"</span>: <span class="bu">round</span>(test[<span class="st">"observed_diff"</span>], <span class="dv">2</span>),</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>                      <span class="st">"p_value"</span>: test[<span class="st">"p_value"</span>]})</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a><span class="co"># save the p-values</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>tests <span class="op">=</span> pd.DataFrame(test_rows).set_index(<span class="st">"dataset"</span>)</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>tests.to_csv(<span class="st">"results/weekend_permutation_tests.csv"</span>)</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>tests</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -526,23 +531,17 @@ Name: Date_and_Time, dtype: str</code></pre>
 </div>
 </div>
 </div>
-<p><strong>Interpretation:</strong> To check whether these differences could just be random, we ran a permutation test where we shuffled the weekend/weekday labels 5,000 times and recomputed the difference each time. For both calls for service and stops, the observed difference fell far outside every shuffled value (p &lt; 0.001). That means the weekend effect is very unlikely to be chance. Weekends average about 11 fewer calls per day and about 3.4 more stops per day than weekdays. Arrests showed a difference of -2.4 per day, but with p ≈ 0.10, we can’t rule out chance, which makes sense given we only have about 3.5 weeks of arrest data. Additionally, that statistically significant doesn’t mean large, the calls difference is real but only about 5%.</p>
+<p><strong>Interpretation:</strong><br>
+We shuffled the weekend and weekday labels 5,000 times to see how much the daily averages could differ if the labels were interchangeable. In the calls and stops histograms, the red line falls outside the blue bars. That means none of the shuffles produced a difference as extreme as the one we observed for either dataset. Weekend days averaged 11.14 fewer calls and 3.39 more stops than weekdays (p &lt; 0.001 for both). For calls, that difference was only about 5% of the weekday average, even though it stood out clearly in the test. For arrests, the red line falls within the blue bars, so a difference as large as the observed 2.38 fewer arrests per weekend day was plausible under shuffling (p = 0.1014). The test assumes days are interchangeable under the null hypothesis, which may be less reasonable if holidays or special events change how busy certain days are.</p>
 </section>
 <section id="when-during-the-week-do-incidents-happen" class="level2">
 <h2 class="anchored" data-anchor-id="when-during-the-week-do-incidents-happen">4. When during the week do incidents happen?</h2>
 <div id="546bc97a" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, df <span class="kw">in</span> data.items():</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    table <span class="op">=</span> day_hour_counts(df)</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="fl">3.5</span>))</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    plt.imshow(table, aspect<span class="op">=</span><span class="st">"auto"</span>, cmap<span class="op">=</span><span class="st">"viridis"</span>)</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    plt.colorbar(label<span class="op">=</span><span class="st">"Number of incidents"</span>)</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    plt.yticks(<span class="bu">range</span>(<span class="dv">7</span>), table.index)</span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    plt.xticks(<span class="bu">range</span>(<span class="dv">24</span>), table.columns)</span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    plt.xlabel(<span class="st">"Hour of day"</span>)</span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    plt.title(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: incidents by day and hour"</span>)</span>
-<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
-<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    plt.savefig(<span class="ss">f"figures/heatmap_</span><span class="sc">{</span>name<span class="sc">.</span>replace(<span class="st">' '</span>, <span class="st">'_'</span>)<span class="sc">.</span>lower()<span class="sc">}</span><span class="ss">.png"</span>, dpi<span class="op">=</span><span class="dv">150</span>)</span>
-<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># heatmap for each dataset (day vs hour)</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, df <span class="kw">in</span> data.items():</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    file_name <span class="op">=</span> name.replace(<span class="st">" "</span>, <span class="st">"_"</span>).lower()</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    plot_heatmap(day_hour_counts(df), name, save_path<span class="op">=</span><span class="ss">f"figures/heatmap_</span><span class="sc">{</span>file_name<span class="sc">}</span><span class="ss">.png"</span>)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -565,7 +564,98 @@ Name: Date_and_Time, dtype: str</code></pre>
 </div>
 </div>
 </div>
-<p><strong>Interpretation:</strong> Friday and Saturday nights were busier than most other evenings for both calls and police stops, especially around 10 p.m. The pattern is clearest for stops. Police made the most stops on Friday around 10 p.m., and counts stayed relatively high at midnight on Saturday, which is the continuation of Friday night. Calls were also common during weekday afternoons, so it makes sense that weekends could have busy nights and still average fewer calls per day overall. The arrests heatmap shows no clear weekend-night peak. Its highest counts were at noon on Wednesday and Friday, though the arrest data cover only about three and a half weeks.</p>
+<div id="d6cb6060-6b15-482f-8a9f-83658645fdf5" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># average for each day of the week (so friday shows up on its own)</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>dow <span class="op">=</span> pd.DataFrame({name: average_by_day_of_week(daily)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">for</span> name, daily <span class="kw">in</span> daily_tables.items()})</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>dow.to_csv(<span class="st">"results/avg_per_day_of_week.csv"</span>)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="co"># divide by each dataset's average so they fit on one chart</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> (dow <span class="op">/</span> dow.mean()).plot(kind<span class="op">=</span><span class="st">"bar"</span>, figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>ax.axhline(<span class="dv">1</span>, color<span class="op">=</span><span class="st">"gray"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)   <span class="co"># line at 1 = an average day</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Compared to that dataset's average day"</span>)</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Average incidents per day of week"</span>)</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">"figures/day_of_week.png"</span>, dpi<span class="op">=</span><span class="dv">150</span>)</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>dow.<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="weekend_analysis_files/figure-html/cell-13-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="12">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Calls for Service</th>
+<th data-quarto-table-cell-role="th">Stops</th>
+<th data-quarto-table-cell-role="th">Arrests</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Monday</th>
+<td>201.3</td>
+<td>23.0</td>
+<td>8.2</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Tuesday</th>
+<td>211.9</td>
+<td>28.0</td>
+<td>8.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Wednesday</th>
+<td>211.9</td>
+<td>29.0</td>
+<td>6.2</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Thursday</th>
+<td>213.6</td>
+<td>29.5</td>
+<td>7.3</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Friday</th>
+<td>229.3</td>
+<td>38.8</td>
+<td>7.7</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Saturday</th>
+<td>220.0</td>
+<td>37.4</td>
+<td>3.5</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Sunday</th>
+<td>184.9</td>
+<td>28.7</td>
+<td>6.8</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p><strong>Interpretation:</strong> Friday and Saturday nights were among the busiest times for both calls and stops, especially around 10 p.m. The clearest peak was in police stops on Friday at 10 p.m. Stops were still relatively high in the first hour of Saturday, which shows that some of Friday night’s activity carries over into what our analysis counts as a weekend day. For calls, weekend daytime hours were generally quieter than weekday daytime hours, especially on Sunday. That helps explain how weekends could have busy nights and still average fewer calls per day overall. Arrests showed no clear weekend-night pattern in the short sample. The highest counts were at noon on Wednesday and Friday.</p>
 </section>
 <section id="limitations-and-assumptions" class="level2">
 <h2 class="anchored" data-anchor-id="limitations-and-assumptions">5. Limitations and assumptions</h2>
@@ -578,7 +668,7 @@ Name: Date_and_Time, dtype: str</code></pre>
 </section>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">6. Conclusion</h2>
-<p>The average incidents per day table (Section 2) shows that from 2016 to 2019, Berkeley averaged 202.47 calls per weekend day compared with 213.61 per weekday, while police stops rose from 29.67 per weekday to 33.06 per weekend day. The permutation test table (Section 3) shows that both differences were statistically significant (p &lt; 0.001 for each). In the shorter 2026 arrest sample, arrests averaged 5.12 per weekend day and 7.50 per weekday (Section 2), but the evidence for that difference was weaker (p = 0.1014, Section 3). Overall, police made more stops on weekends even though they recorded fewer calls, and those counts alone do not show that weekends were more dangerous in Berkeley.</p>
+<p>These data do not support the claim that weekends were more dangerous in Berkeley, although the Section 4 heatmaps show that Friday and Saturday nights were especially busy for calls and stops. From 2016 to 2019, calls averaged 202.47 per weekend day versus 213.61 per weekday, while stops averaged 33.06 versus 29.67 (Section 2), and both differences were statistically significant (Section 3, p &lt; 0.001 for each). More stops show increased police activity, while the three and a half week arrest sample offered limited evidence of a weekend difference (Section 3, p = 0.1014). A next step would be to use several years of reported crime incidents and check whether including Friday night in the weekend changes the result.</p>
 
 
 </section>
